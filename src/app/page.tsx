@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Layers } from "lucide-react";
 import { HeroCanvasWrapper } from "@/components/3d/HeroCanvasWrapper";
 import { BootSequence } from "@/components/animations/BootSequence";
+import { WorkstationDesktop } from "@/components/navigation/WorkstationDesktop";
 import { InteractiveTerminal } from "@/components/terminal/InteractiveTerminal";
 import { projects } from "@/data/projects";
 
@@ -86,6 +87,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Optional Workstation Explorer */}
+      <WorkstationDesktop />
 
       {/* Featured Modules Preview */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">

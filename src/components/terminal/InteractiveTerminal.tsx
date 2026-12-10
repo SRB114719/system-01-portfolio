@@ -15,6 +15,7 @@ type OutputLine = {
 const QUICK_COMMANDS = [
   "help",
   "whoami",
+  "neofetch",
   "skills",
   "projects",
   "status",
@@ -82,6 +83,7 @@ export function InteractiveTerminal() {
       pushLine("output", "  skills      List core engineering domains");
       pushLine("output", "  projects    Show published project modules");
       pushLine("output", "  status      Check SYSTEM / 01 diagnostics");
+      pushLine("output", "  neofetch    Display workstation system info");
       pushLine(
         "output",
         "  cd <route>  Navigate (projects | about | skills | resume | contact)"
@@ -125,6 +127,32 @@ export function InteractiveTerminal() {
       pushLine("output", `  MODULES: ${publishedCount} published`);
       pushLine("output", `  DOMAINS: ${skillGroups.length} registered`);
       pushLine("output", "  STACK:   Next.js · TypeScript · Tailwind CSS");
+    } else if (normalized === "neofetch") {
+      const publishedCount = projects.filter((p) => p.published).length;
+      pushLine("accent", "shrau@system-01");
+      pushLine("output", "-------------------------");
+      pushLine("output", "OS:       SYSTEM / 01 (Web Workstation)");
+      pushLine("output", "Role:     Computer Engineering Student");
+      pushLine("output", "Focus:    Quality Engineering | Data Engineering");
+      pushLine("output", `Modules:  ${publishedCount} published · ${skillGroups.length} skill domains`);
+      pushLine("output", "UI:       Next.js 16 · Tailwind v4 · Three.js");
+      pushLine("output", "Theme:    Forest Charcoal (#0B0F0E) + Sage (#7FE3B3)");
+    } else if (normalized === "uname -a" || normalized === "uname") {
+      pushLine(
+        "output",
+        "SYSTEM-01 16.5.1-next #1 SMP PREEMPT_DYNAMIC x86_64 Quality-Data-Workstation"
+      );
+    } else if (normalized === "sudo" || normalized.startsWith("sudo ")) {
+      pushLine(
+        "error",
+        "[ACCESS DENIED] Read-only workstation shell. Nice try — incident logged to /dev/null."
+      );
+    } else if (normalized === "coffee") {
+      pushLine("accent", "☕ BREWING...");
+      pushLine(
+        "output",
+        "HTTP 418 I'm a teapot — but test suites still run green on espresso."
+      );
     } else if (normalized in ROUTE_SHORTCUTS) {
       const target = ROUTE_SHORTCUTS[normalized];
       pushLine("accent", `Navigating to ${target} ...`);
