@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SYSTEM / 01 — Engineering Portfolio
 
-## Getting Started
+Personal engineering workstation and portfolio for **Shrau** — Computer Engineering student focused on **Quality Engineering** and **Data Engineering**.
 
-First, run the development server:
+Built with a restrained dark-forest terminal aesthetic (`#0B0F0E`, `#111917`, `#7FE3B3`, `#F5B041`), accessible keyboard-first navigation, an interactive read-only shell, and a procedural Three.js wireframe terrain with automatic mobile and `prefers-reduced-motion` fallbacks.
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router, TypeScript)
+- **Styling**: Tailwind CSS v4 + `Inter` & `JetBrains Mono` (`next/font/google`)
+- **3D & Motion**: Three.js, React Three Fiber, Drei, Framer Motion
+- **Icons**: Lucide React
+
+---
+
+## Routes & Architecture
+
+| Route | Purpose |
+| :--- | :--- |
+| `/` | Hero with 3D wireframe terrain, ASCII identity, interactive terminal, optional workstation explorer, and featured modules |
+| `/projects` | Filterable archive of published engineering systems (`ALL`, `Quality Engineering`, `Data Engineering`, `Other`) |
+| `/projects/[slug]` | Statically generated technical case studies (`published: true` only; drafts return `404`) |
+| `/skills` | Interactive capability matrix with practical usage context |
+| `/about` | Engineering philosophy and vertical education/engineering timeline |
+| `/resume` | Role-targeted Quality Engineering & Data Engineering resume tracks with print/save-as-PDF preview |
+| `/contact` | Direct channels, one-click email copy, and client-validated `mailto:` quick composer |
+
+---
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the workstation locally.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Quality Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Publishing New Projects
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All project entries are managed in [`src/data/projects.ts`](./src/data/projects.ts).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Add a new `Project` object to the `projects` array with a unique `slug`.
+2. Fill in `title`, `category` (`"Quality Engineering" | "Data Engineering" | "Other"`), `description`, `technologies`, `status` (`"In Progress" | "Completed"`), and optional case-study fields (`problem`, `objectives`, `architecture`, `challenges`, `results`, `github`).
+3. Set `published: true` to include it in `/projects` and generate `/projects/[slug]` (entries with `published: false` remain hidden and return `404`).
+4. Set `featured: true` (alongside `published: true`) to surface it in the `01 // FEATURED_MODULES` section on the home page.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Uploading Resume PDFs
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Place PDF files in `public/resume/` using these exact filenames:
+
+- `public/resume/shrau-qe-resume.pdf` (Quality Engineering track)
+- `public/resume/shrau-de-resume.pdf` (Data Engineering track)
+
+The `/resume` route automatically detects uploaded PDFs and enables direct downloads, while keeping a print/save-as-PDF preview available at all times.

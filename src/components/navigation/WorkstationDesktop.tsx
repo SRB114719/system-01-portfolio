@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -120,6 +120,20 @@ export function WorkstationDesktop() {
   const activeModule =
     DESKTOP_MODULES.find((module) => module.id === activeId) ?? null;
 
+  useEffect(() => {
+    if (!activeId || minimized) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveId(null);
+        setMinimized(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeId, minimized]);
+
   const handleSelect = (id: string) => {
     if (activeId === id && !minimized) {
       setMinimized(true);
@@ -216,7 +230,7 @@ export function WorkstationDesktop() {
                   type="button"
                   onClick={() => setMinimized(true)}
                   aria-label={`Minimize ${activeModule.fileName} preview`}
-                  className="rounded border border-[#22332E] bg-[#0B0F0E] p-1 text-[#8FA69E] transition-colors hover:border-[#F5B041]/60 hover:text-[#F5B041]"
+                  className="rounded border border-[#22332E] bg-[#0B0F0E] p-1 text-[#8FA69E] transition-colors hover:border-[#F5B041]/60 hover:text-[#F5B041] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FE3B3]"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
@@ -227,7 +241,7 @@ export function WorkstationDesktop() {
                     setMinimized(false);
                   }}
                   aria-label={`Close ${activeModule.fileName} preview`}
-                  className="rounded border border-[#22332E] bg-[#0B0F0E] p-1 text-[#8FA69E] transition-colors hover:border-[#7FE3B3]/60 hover:text-[#E6F0EC]"
+                  className="rounded border border-[#22332E] bg-[#0B0F0E] p-1 text-[#8FA69E] transition-colors hover:border-[#7FE3B3]/60 hover:text-[#E6F0EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FE3B3]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
