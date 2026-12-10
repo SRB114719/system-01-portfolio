@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Layers } from "lucide-react";
+import { HeroCanvasWrapper } from "@/components/3d/HeroCanvasWrapper";
 import { BootSequence } from "@/components/animations/BootSequence";
 import { InteractiveTerminal } from "@/components/terminal/InteractiveTerminal";
 import { projects } from "@/data/projects";
@@ -25,7 +26,9 @@ export default function Home() {
           id="hero-3d-canvas"
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0"
-        />
+        >
+          <HeroCanvasWrapper />
+        </div>
 
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:px-8">
           {/* Left Column: ASCII Identity, Intro, CTAs */}
