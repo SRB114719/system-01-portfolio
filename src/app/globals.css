@@ -15,9 +15,9 @@ html[data-theme="terminal"] {
   --scrollbar-thumb: #22332e;
   --scrollbar-thumb-hover: #314a42;
   --portrait-frame-bg: #0b0f0e;
-  --portrait-filter: invert(1) grayscale(100%) contrast(1.2) brightness(0.96);
-  --portrait-img-blend: normal;
-  --portrait-tint: rgba(127, 227, 179, 0.28);
+  --portrait-filter: invert(1) contrast(1.25) brightness(1.06);
+  --portrait-img-blend: screen;
+  --portrait-tint: rgba(127, 227, 179, 0.18);
   --portrait-blend: multiply;
   color-scheme: dark;
 }
@@ -36,7 +36,7 @@ html[data-theme="paper"] {
   --scrollbar-thumb: #b8b7b0;
   --scrollbar-thumb-hover: #8f8e86;
   --portrait-frame-bg: #faf9f6;
-  --portrait-filter: contrast(1.08);
+  --portrait-filter: contrast(1.18);
   --portrait-img-blend: multiply;
   --portrait-tint: transparent;
   --portrait-blend: normal;
@@ -153,6 +153,7 @@ html[data-theme="paper"] body::before {
 /* Portrait theme adaptation & scanline sweep */
 .ascii-portrait-frame {
   background-color: var(--portrait-frame-bg);
+  isolation: isolate;
 }
 
 .ascii-portrait-img {
