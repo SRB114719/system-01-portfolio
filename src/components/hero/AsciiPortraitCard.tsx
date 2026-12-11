@@ -36,7 +36,7 @@ export function AsciiPortraitCard() {
       </div>
 
       {/* Portrait Frame */}
-      <div className="relative aspect-[2145/2760] w-full overflow-hidden border border-border-subtle bg-background">
+      <div className="ascii-portrait-frame relative aspect-[2145/2760] w-full overflow-hidden border border-border-subtle">
         <Image
           src="/images/shrau-ascii.png"
           alt="ASCII dithered self-portrait of Shrau"
@@ -47,7 +47,7 @@ export function AsciiPortraitCard() {
           className="ascii-portrait-img h-full w-full object-cover object-top"
         />
 
-        {/* Theme-Adaptive Duotone / Blueprint Tint */}
+        {/* Theme-Adaptive Duotone Tint (terminal mode only) */}
         <div
           aria-hidden="true"
           className="ascii-portrait-tint pointer-events-none absolute inset-0"

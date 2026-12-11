@@ -10,30 +10,36 @@ html[data-theme="terminal"] {
   --accent-secondary: #f5b041;
   --text-primary: #e6f0ec;
   --text-muted: #8fa69e;
+  --text-secondary: #8fa69e;
   --selection-bg: rgba(127, 227, 179, 0.28);
   --scrollbar-thumb: #22332e;
   --scrollbar-thumb-hover: #314a42;
-  --portrait-filter: grayscale(100%) contrast(1.22) brightness(0.95);
-  --portrait-tint: rgba(127, 227, 179, 0.16);
-  --portrait-blend: screen;
+  --portrait-frame-bg: #0b0f0e;
+  --portrait-filter: invert(1) grayscale(100%) contrast(1.2) brightness(0.96);
+  --portrait-img-blend: normal;
+  --portrait-tint: rgba(127, 227, 179, 0.28);
+  --portrait-blend: multiply;
   color-scheme: dark;
 }
 
 html[data-theme="paper"] {
-  --bg-primary: #eaeae6;
-  --bg-surface: #f4f3ef;
-  --bg-elevated: #e0dfd9;
-  --border-subtle: #c8c7c0;
-  --accent-primary: #3b82b6;
+  --bg-primary: #ecebe6;
+  --bg-surface: #faf9f6;
+  --bg-elevated: #e2e1db;
+  --border-subtle: #b8b7b0;
+  --accent-primary: #2563eb;
   --accent-secondary: #d97706;
   --text-primary: #141716;
-  --text-muted: #57605c;
-  --selection-bg: rgba(59, 130, 182, 0.22);
-  --scrollbar-thumb: #c8c7c0;
-  --scrollbar-thumb-hover: #a6a59d;
-  --portrait-filter: invert(1) grayscale(100%) contrast(1.3) brightness(1.04);
-  --portrait-tint: rgba(59, 130, 182, 0.12);
-  --portrait-blend: multiply;
+  --text-muted: #4a524f;
+  --text-secondary: #4a524f;
+  --selection-bg: rgba(37, 99, 235, 0.18);
+  --scrollbar-thumb: #b8b7b0;
+  --scrollbar-thumb-hover: #8f8e86;
+  --portrait-frame-bg: #faf9f6;
+  --portrait-filter: contrast(1.08);
+  --portrait-img-blend: multiply;
+  --portrait-tint: transparent;
+  --portrait-blend: normal;
   color-scheme: light;
 }
 
@@ -145,8 +151,13 @@ html[data-theme="paper"] body::before {
 }
 
 /* Portrait theme adaptation & scanline sweep */
+.ascii-portrait-frame {
+  background-color: var(--portrait-frame-bg);
+}
+
 .ascii-portrait-img {
   filter: var(--portrait-filter);
+  mix-blend-mode: var(--portrait-img-blend);
   transition: filter 220ms ease, transform 300ms ease;
 }
 
@@ -156,7 +167,7 @@ html[data-theme="paper"] body::before {
 }
 
 html[data-theme="paper"] #hero-3d-canvas {
-  opacity: 0.16;
+  opacity: 0.14;
   filter: invert(1) hue-rotate(165deg) saturate(1.15);
 }
 

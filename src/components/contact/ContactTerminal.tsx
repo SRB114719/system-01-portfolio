@@ -70,8 +70,8 @@ export function ContactTerminal() {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
       {/* Direct Channels */}
       <div className="space-y-4 lg:col-span-5">
-        <div className="rounded-lg border border-[#22332E] bg-[#111917] p-6">
-          <p className="mb-4 font-mono text-xs tracking-widest text-[#F5B041]">
+        <div className="border border-border-subtle bg-surface p-6">
+          <p className="mb-4 font-mono text-xs tracking-widest text-accent-warm">
             DIRECT_CHANNELS
           </p>
 
@@ -81,55 +81,55 @@ export function ContactTerminal() {
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between rounded-md border border-[#22332E] bg-[#0B0F0E] p-4 transition-colors hover:border-[#7FE3B3]/60 hover:bg-[#16221F]"
+              className="group flex items-center justify-between border border-border-subtle bg-background p-4 transition-colors hover:border-accent/60 hover:bg-elevated"
             >
               <div className="flex items-center gap-3">
-                <div className="rounded border border-[#22332E] bg-[#111917] p-2 text-[#7FE3B3]">
+                <div className="border border-border-subtle bg-surface p-2 text-accent">
                   <GitBranch className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="font-mono text-xs font-semibold text-[#E6F0EC] group-hover:text-[#7FE3B3]">
+                  <p className="font-mono text-xs font-semibold text-foreground group-hover:text-accent">
                     GitHub
                   </p>
-                  <p className="font-mono text-[11px] text-[#8FA69E]">
+                  <p className="font-mono text-[11px] text-muted">
                     github.com/SRB114719
                   </p>
                 </div>
               </div>
-              <ExternalLink className="h-4 w-4 text-[#8FA69E] group-hover:text-[#7FE3B3]" />
+              <ExternalLink className="h-4 w-4 text-muted group-hover:text-accent" />
             </a>
 
             {/* LinkedIn Placeholder Slot */}
-            <div className="flex items-center justify-between rounded-md border border-dashed border-[#22332E] bg-[#0B0F0E]/70 p-4">
+            <div className="flex items-center justify-between border border-dashed border-border-subtle bg-background/70 p-4">
               <div className="flex items-center gap-3">
-                <div className="rounded border border-[#22332E] bg-[#111917] p-2 text-[#F5B041]">
+                <div className="border border-border-subtle bg-surface p-2 text-accent-warm">
                   <Briefcase className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="font-mono text-xs font-semibold text-[#E6F0EC]">
+                  <p className="font-mono text-xs font-semibold text-foreground">
                     LinkedIn
                   </p>
-                  <p className="font-mono text-[11px] text-[#8FA69E]">
+                  <p className="font-mono text-[11px] text-muted">
                     [ PROFILE URL READY TO UPDATE ]
                   </p>
                 </div>
               </div>
-              <span className="rounded border border-[#F5B041]/40 bg-[#F5B041]/10 px-2 py-0.5 font-mono text-[10px] text-[#F5B041]">
+              <span className="border border-accent-warm/40 bg-accent-warm/10 px-2 py-0.5 font-mono text-[10px] text-accent-warm">
                 STANDBY
               </span>
             </div>
 
             {/* Email One-Click Copy */}
-            <div className="flex items-center justify-between gap-3 rounded-md border border-[#22332E] bg-[#0B0F0E] p-4">
+            <div className="flex items-center justify-between gap-3 border border-border-subtle bg-background p-4">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="rounded border border-[#22332E] bg-[#111917] p-2 text-[#7FE3B3]">
+                <div className="border border-border-subtle bg-surface p-2 text-accent">
                   <Mail className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-xs font-semibold text-[#E6F0EC]">
+                  <p className="font-mono text-xs font-semibold text-foreground">
                     Email
                   </p>
-                  <p className="truncate font-mono text-[11px] text-[#8FA69E]">
+                  <p className="truncate font-mono text-[11px] text-muted">
                     {CONTACT_EMAIL}
                   </p>
                 </div>
@@ -138,7 +138,7 @@ export function ContactTerminal() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded border border-[#22332E] bg-[#16221F] px-3 py-1.5 font-mono text-[11px] text-[#7FE3B3] transition-colors hover:border-[#7FE3B3]"
+                className="inline-flex shrink-0 items-center gap-1.5 border border-border-subtle bg-elevated px-3 py-1.5 font-mono text-[11px] text-accent transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {copied ? (
                   <>
@@ -162,13 +162,13 @@ export function ContactTerminal() {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="rounded-lg border border-[#22332E] bg-[#111917] p-6"
+          className="border border-border-subtle bg-surface p-6"
         >
-          <div className="mb-5 flex items-center justify-between border-b border-[#22332E] pb-3">
-            <span className="font-mono text-xs tracking-widest text-[#7FE3B3]">
+          <div className="mb-5 flex items-center justify-between border-b border-border-subtle pb-3">
+            <span className="font-mono text-xs tracking-widest text-accent">
               QUICK_DISPATCH {"//"} MAILTO_HANDOFF
             </span>
-            <span className="font-mono text-[10px] text-[#8FA69E]">
+            <span className="font-mono text-[10px] text-muted">
               NO BACKEND SECRETS
             </span>
           </div>
@@ -178,7 +178,7 @@ export function ContactTerminal() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-1.5 block font-mono text-xs text-[#8FA69E]"
+                  className="mb-1.5 block font-mono text-xs text-muted"
                 >
                   NAME *
                 </label>
@@ -189,14 +189,14 @@ export function ContactTerminal() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-md border border-[#22332E] bg-[#0B0F0E] px-3.5 py-2.5 text-sm text-[#E6F0EC] placeholder-[#8FA69E]/50 focus:border-[#7FE3B3] focus:outline-none"
+                  className="w-full border border-border-subtle bg-background px-3.5 py-2.5 text-sm text-foreground placeholder-muted/50 focus:border-accent focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-1.5 block font-mono text-xs text-[#8FA69E]"
+                  className="mb-1.5 block font-mono text-xs text-muted"
                 >
                   EMAIL *
                 </label>
@@ -207,7 +207,7 @@ export function ContactTerminal() {
                   value={senderEmail}
                   onChange={(e) => setSenderEmail(e.target.value)}
                   placeholder="you@domain.com"
-                  className="w-full rounded-md border border-[#22332E] bg-[#0B0F0E] px-3.5 py-2.5 text-sm text-[#E6F0EC] placeholder-[#8FA69E]/50 focus:border-[#7FE3B3] focus:outline-none"
+                  className="w-full border border-border-subtle bg-background px-3.5 py-2.5 text-sm text-foreground placeholder-muted/50 focus:border-accent focus:outline-none"
                 />
               </div>
             </div>
@@ -215,7 +215,7 @@ export function ContactTerminal() {
             <div>
               <label
                 htmlFor="contact-subject"
-                className="mb-1.5 block font-mono text-xs text-[#8FA69E]"
+                className="mb-1.5 block font-mono text-xs text-muted"
               >
                 SUBJECT
               </label>
@@ -225,14 +225,14 @@ export function ContactTerminal() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="Quality Engineering / Data Engineering inquiry"
-                className="w-full rounded-md border border-[#22332E] bg-[#0B0F0E] px-3.5 py-2.5 text-sm text-[#E6F0EC] placeholder-[#8FA69E]/50 focus:border-[#7FE3B3] focus:outline-none"
+                className="w-full border border-border-subtle bg-background px-3.5 py-2.5 text-sm text-foreground placeholder-muted/50 focus:border-accent focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-message"
-                className="mb-1.5 block font-mono text-xs text-[#8FA69E]"
+                className="mb-1.5 block font-mono text-xs text-muted"
               >
                 MESSAGE *
               </label>
@@ -243,14 +243,14 @@ export function ContactTerminal() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Write a brief note..."
-                className="w-full resize-y rounded-md border border-[#22332E] bg-[#0B0F0E] px-3.5 py-2.5 text-sm text-[#E6F0EC] placeholder-[#8FA69E]/50 focus:border-[#7FE3B3] focus:outline-none"
+                className="w-full resize-y border border-border-subtle bg-background px-3.5 py-2.5 text-sm text-foreground placeholder-muted/50 focus:border-accent focus:outline-none"
               />
             </div>
 
             {error && (
               <p
                 role="alert"
-                className="rounded border border-[#F5B041]/40 bg-[#F5B041]/10 px-3 py-2 font-mono text-xs text-[#F5B041]"
+                className="border border-accent-warm/40 bg-accent-warm/10 px-3 py-2 font-mono text-xs text-accent-warm"
               >
                 [ERROR] {error}
               </p>
@@ -259,7 +259,7 @@ export function ContactTerminal() {
             {statusMessage && (
               <p
                 role="status"
-                className="rounded border border-[#7FE3B3]/40 bg-[#7FE3B3]/10 px-3 py-2 font-mono text-xs text-[#7FE3B3]"
+                className="border border-accent/40 bg-accent/10 px-3 py-2 font-mono text-xs text-accent"
               >
                 [OK] {statusMessage}
               </p>
@@ -267,7 +267,7 @@ export function ContactTerminal() {
 
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-md border border-[#7FE3B3] bg-[#7FE3B3]/15 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#7FE3B3] transition-colors hover:bg-[#7FE3B3]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FE3B3]"
+              className="inline-flex items-center gap-2 border border-accent bg-accent/15 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-accent transition-colors hover:bg-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <Send className="h-3.5 w-3.5" />
               Open in Mail Client
