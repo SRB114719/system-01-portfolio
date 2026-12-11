@@ -1,7 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { useTheme } from "@/components/navigation/ThemeProvider";
 
 const HUD_ROUTES = [
@@ -35,6 +41,19 @@ export function KeyboardHudBar() {
   const pathname = usePathname();
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
+  const [scrollPercent, setScrollPercent] = useState(0);
+
+  const { scrollYProgress } = useScroll();
+  const smoothScroll = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  useMotionValueEvent(smoothScroll, "change", (latest) => {
+    const clamped = Math.max(0, Math.min(100, Math.round(latest * 100)));
+    setScrollPercent(clamped);
+  });
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -64,6 +83,17 @@ export function KeyboardHudBar() {
       aria-label="Keyboard navigation HUD"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-background/95 backdrop-blur-md print:hidden"
     >
+      {/* Hairline Precision Scroll Progress Bar */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-border-subtle/50"
+      >
+        <motion.div
+          style={{ scaleX: smoothScroll }}
+          className="h-full origin-left bg-accent"
+        />
+      </div>
+
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 font-mono text-[11px] sm:px-6 lg:px-8">
         {/* Route Shortcuts */}
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -96,8 +126,18 @@ export function KeyboardHudBar() {
           })}
         </div>
 
-        {/* Right: Mode Telemetry + ^I INVERT */}
-        <div className="flex items-center gap-2">
+        {/* Right: Live Scroll Telemetry + Mode + ^I INVERT */}
+        <div className="flex items-center gap-3">
+          <span
+            aria-label={`Scroll progress ${scrollPercent} percent`}
+            className="hidden text-[10px] tracking-widest text-muted sm:inline"
+          >
+            SCROLL {"//"}{" "}
+            <span className="text-accent">
+              {String(scrollPercent).padStart(2, "0")}%
+            </span>
+          </span>
+
           <span className="hidden text-[10px] tracking-widest text-muted md:inline">
             MODE:{" "}
             <span className="text-foreground">

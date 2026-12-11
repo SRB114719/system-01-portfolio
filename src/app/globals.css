@@ -75,7 +75,6 @@ html[data-theme="paper"] {
 html {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  scroll-behavior: smooth;
 }
 
 body {
@@ -167,11 +166,6 @@ html[data-theme="paper"] body::before {
   mix-blend-mode: var(--portrait-blend);
 }
 
-html[data-theme="paper"] #hero-3d-canvas {
-  opacity: 0.14;
-  filter: invert(1) hue-rotate(165deg) saturate(1.15);
-}
-
 @keyframes scanline-sweep {
   0% {
     transform: translateY(-100%);
@@ -186,10 +180,6 @@ html[data-theme="paper"] #hero-3d-canvas {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {

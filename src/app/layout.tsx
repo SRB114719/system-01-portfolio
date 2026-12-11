@@ -6,6 +6,7 @@ import {
   Pixelify_Sans,
 } from "next/font/google";
 import { PageTransition } from "@/components/animations/PageTransition";
+import { SmoothScrollProvider } from "@/components/animations/SmoothScrollProvider";
 import { KeyboardHudBar } from "@/components/navigation/KeyboardHudBar";
 import { Navbar } from "@/components/navigation/Navbar";
 import { ThemeProvider } from "@/components/navigation/ThemeProvider";
@@ -54,19 +55,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <ThemeProvider>
-          <Navbar />
-          <main className="relative z-10 flex-1 pb-14">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <footer className="relative z-10 border-t border-border-subtle bg-background pb-14">
-            <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 font-mono text-xs text-muted sm:flex-row sm:px-6 lg:px-8">
-              <p>SYSTEM / 01 · Shrau · Built with Next.js</p>
-              <p className="text-[11px] text-muted">
-                STATUS: <span className="text-accent">NOMINAL</span>
-              </p>
-            </div>
-          </footer>
-          <KeyboardHudBar />
+          <SmoothScrollProvider>
+            <Navbar />
+            <main className="relative z-10 flex-1 pb-14">
+              <PageTransition>{children}</PageTransition>
+            </main>
+            <footer className="relative z-10 border-t border-border-subtle bg-background pb-14">
+              <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 font-mono text-xs text-muted sm:flex-row sm:px-6 lg:px-8">
+                <p>SYSTEM / 01 · Shrau · Built with Next.js</p>
+                <p className="text-[11px] text-muted">
+                  STATUS: <span className="text-accent">NOMINAL</span>
+                </p>
+              </div>
+            </footer>
+            <KeyboardHudBar />
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>
