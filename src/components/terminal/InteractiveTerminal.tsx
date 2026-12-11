@@ -134,9 +134,12 @@ export function InteractiveTerminal() {
       pushLine("output", "OS:       SYSTEM / 01 (Web Workstation)");
       pushLine("output", "Role:     Computer Engineering Student");
       pushLine("output", "Focus:    Quality Engineering | Data Engineering");
-      pushLine("output", `Modules:  ${publishedCount} published · ${skillGroups.length} skill domains`);
+      pushLine(
+        "output",
+        `Modules:  ${publishedCount} published · ${skillGroups.length} skill domains`
+      );
       pushLine("output", "UI:       Next.js 16 · Tailwind v4 · Three.js");
-      pushLine("output", "Theme:    Forest Charcoal (#0B0F0E) + Sage (#7FE3B3)");
+      pushLine("output", "Themes:   Terminal (#0B0F0E) | Paper Studio (#EAEAE6)");
     } else if (normalized === "uname -a" || normalized === "uname") {
       pushLine(
         "output",
@@ -177,19 +180,19 @@ export function InteractiveTerminal() {
   };
 
   return (
-    <div className="flex w-full flex-col overflow-hidden rounded-lg border border-[#22332E] bg-[#111917] shadow-xl">
+    <div className="flex w-full flex-col overflow-hidden border border-border-subtle bg-surface shadow-xl">
       {/* Window Header */}
-      <div className="flex items-center justify-between border-b border-[#22332E] bg-[#16221F] px-4 py-2.5">
+      <div className="flex items-center justify-between border-b border-border-subtle bg-elevated px-4 py-2.5">
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#22332E]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#F5B041]/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#7FE3B3]/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-border-subtle" />
+          <span className="h-2.5 w-2.5 rounded-full bg-accent-warm/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-accent/80" />
         </div>
-        <div className="flex items-center gap-1.5 font-mono text-xs text-[#8FA69E]">
-          <TerminalIcon className="h-3.5 w-3.5 text-[#7FE3B3]" />
+        <div className="flex items-center gap-1.5 font-mono text-xs text-muted">
+          <TerminalIcon className="h-3.5 w-3.5 text-accent" />
           <span>shrau@system-01:~</span>
         </div>
-        <span className="font-mono text-[10px] tracking-widest text-[#7FE3B3]">
+        <span className="font-mono text-[10px] tracking-widest text-accent">
           READ-ONLY
         </span>
       </div>
@@ -198,19 +201,19 @@ export function InteractiveTerminal() {
       <div
         ref={outputRef}
         aria-live="polite"
-        className="h-60 overflow-y-auto px-4 py-3 font-mono text-xs leading-relaxed sm:h-64"
+        className="h-56 overflow-y-auto px-4 py-3 font-mono text-xs leading-relaxed sm:h-60"
       >
         {lines.map((line) => (
           <div
             key={line.id}
             className={`break-words whitespace-pre-wrap ${
               line.type === "input"
-                ? "mt-2 text-[#E6F0EC] first:mt-0"
+                ? "mt-2 text-foreground first:mt-0"
                 : line.type === "accent"
-                  ? "text-[#7FE3B3]"
+                  ? "text-accent"
                   : line.type === "error"
-                    ? "text-[#F5B041]"
-                    : "text-[#8FA69E]"
+                    ? "text-accent-warm"
+                    : "text-muted"
             }`}
           >
             {line.text}
@@ -221,12 +224,12 @@ export function InteractiveTerminal() {
       {/* Input Prompt */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 border-t border-[#22332E] bg-[#0B0F0E]/70 px-4 py-2.5 font-mono text-xs"
+        className="flex items-center gap-2 border-t border-border-subtle bg-background/80 px-4 py-2.5 font-mono text-xs"
       >
         <label htmlFor="terminal-command-input" className="sr-only">
           Terminal command
         </label>
-        <span className="shrink-0 text-[#7FE3B3]">shrau@system-01:~$</span>
+        <span className="shrink-0 text-accent">shrau@system-01:~$</span>
         <input
           id="terminal-command-input"
           type="text"
@@ -235,18 +238,18 @@ export function InteractiveTerminal() {
           placeholder="type 'help'..."
           autoComplete="off"
           spellCheck={false}
-          className="min-w-0 flex-1 bg-transparent text-[#E6F0EC] placeholder-[#8FA69E]/50 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-foreground placeholder-muted/60 focus:outline-none"
         />
       </form>
 
       {/* Quick Command Chips */}
-      <div className="flex flex-wrap items-center gap-1.5 border-t border-[#22332E] bg-[#111917] px-4 py-2.5">
+      <div className="flex flex-wrap items-center gap-1.5 border-t border-border-subtle bg-surface px-4 py-2.5">
         {QUICK_COMMANDS.map((cmd) => (
           <button
             key={cmd}
             type="button"
             onClick={() => runCommand(cmd)}
-            className="rounded border border-[#22332E] bg-[#16221F] px-2 py-1 font-mono text-[11px] text-[#8FA69E] transition-colors hover:border-[#7FE3B3]/60 hover:text-[#7FE3B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FE3B3]/60"
+            className="border border-border-subtle bg-elevated px-2 py-1 font-mono text-[11px] text-muted transition-colors hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
           >
             {cmd}
           </button>

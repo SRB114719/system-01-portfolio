@@ -26,23 +26,23 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#22332E] bg-[#0B0F0E]/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border-subtle bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Left: SYSTEM / 01 Status Badge */}
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="group flex items-center gap-3 font-mono text-sm tracking-wider text-[#E6F0EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FE3B3]/60 rounded-sm"
+          className="group flex items-center gap-3 rounded-sm font-mono text-sm tracking-wider text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
         >
-          <span className="font-semibold text-[#E6F0EC] transition-colors group-hover:text-[#7FE3B3]">
+          <span className="font-semibold text-foreground transition-colors group-hover:text-accent">
             SYSTEM / 01
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22332E] bg-[#111917] px-2.5 py-0.5 text-[11px] font-medium tracking-widest text-[#7FE3B3]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface px-2.5 py-0.5 text-[11px] font-medium tracking-widest text-accent">
             <span className="relative flex h-2 w-2">
               {!prefersReducedMotion && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7FE3B3] opacity-50" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-50" />
               )}
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#7FE3B3]" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
             ONLINE
           </span>
@@ -60,16 +60,16 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-md px-3 py-1.5 font-mono text-xs tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FE3B3]/60 ${
+                className={`rounded-sm px-3 py-1.5 font-mono text-xs tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${
                   active
-                    ? "border border-[#22332E] bg-[#16221F] text-[#7FE3B3]"
-                    : "border border-transparent text-[#8FA69E] hover:border-[#22332E]/80 hover:bg-[#111917] hover:text-[#E6F0EC]"
+                    ? "border border-border-subtle bg-elevated text-accent"
+                    : "border border-transparent text-muted hover:border-border-subtle hover:bg-surface hover:text-foreground"
                 }`}
               >
-                <span className={active ? "text-[#F5B041]" : "text-[#8FA69E]/70"}>
+                <span className={active ? "text-accent-warm" : "text-muted/75"}>
                   {item.code}
                 </span>{" "}
-                <span className="text-[#22332E]">{"//"}</span> {item.label}
+                <span className="text-border-subtle">{"//"}</span> {item.label}
               </Link>
             );
           })}
@@ -82,7 +82,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex items-center justify-center rounded-md border border-[#22332E] bg-[#111917] p-2 text-[#E6F0EC] transition-colors hover:border-[#7FE3B3]/50 hover:text-[#7FE3B3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7FE3B3]/60 md:hidden"
+          className="inline-flex items-center justify-center rounded-sm border border-border-subtle bg-surface p-2 text-foreground transition-colors hover:border-accent/60 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 md:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -102,7 +102,7 @@ export function Navbar() {
             }
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
-            className="overflow-hidden border-t border-[#22332E] bg-[#111917] md:hidden"
+            className="overflow-hidden border-t border-border-subtle bg-surface md:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3">
               {NAV_LINKS.map((item) => {
@@ -113,22 +113,23 @@ export function Navbar() {
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center justify-between rounded-md px-3 py-2.5 font-mono text-xs tracking-wider transition-colors ${
+                    className={`flex items-center justify-between rounded-sm px-3 py-2.5 font-mono text-xs tracking-wider transition-colors ${
                       active
-                        ? "border border-[#22332E] bg-[#16221F] text-[#7FE3B3]"
-                        : "text-[#8FA69E] hover:bg-[#16221F]/60 hover:text-[#E6F0EC]"
+                        ? "border border-border-subtle bg-elevated text-accent"
+                        : "text-muted hover:bg-elevated/60 hover:text-foreground"
                     }`}
                   >
                     <span>
                       <span
-                        className={active ? "text-[#F5B041]" : "text-[#8FA69E]/70"}
+                        className={active ? "text-accent-warm" : "text-muted/75"}
                       >
                         {item.code}
                       </span>{" "}
-                      <span className="text-[#22332E]">{"//"}</span> {item.label}
+                      <span className="text-border-subtle">{"//"}</span>{" "}
+                      {item.label}
                     </span>
                     {active && (
-                      <span className="text-[10px] text-[#7FE3B3]">ACTIVE</span>
+                      <span className="text-[10px] text-accent">ACTIVE</span>
                     )}
                   </Link>
                 );

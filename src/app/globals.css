@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-:root {
+:root,
+html[data-theme="terminal"] {
   --bg-primary: #0b0f0e;
   --bg-surface: #111917;
   --bg-elevated: #16221f;
@@ -9,6 +10,31 @@
   --accent-secondary: #f5b041;
   --text-primary: #e6f0ec;
   --text-muted: #8fa69e;
+  --selection-bg: rgba(127, 227, 179, 0.28);
+  --scrollbar-thumb: #22332e;
+  --scrollbar-thumb-hover: #314a42;
+  --portrait-filter: grayscale(100%) contrast(1.22) brightness(0.95);
+  --portrait-tint: rgba(127, 227, 179, 0.16);
+  --portrait-blend: screen;
+  color-scheme: dark;
+}
+
+html[data-theme="paper"] {
+  --bg-primary: #eaeae6;
+  --bg-surface: #f4f3ef;
+  --bg-elevated: #e0dfd9;
+  --border-subtle: #c8c7c0;
+  --accent-primary: #3b82b6;
+  --accent-secondary: #d97706;
+  --text-primary: #141716;
+  --text-muted: #57605c;
+  --selection-bg: rgba(59, 130, 182, 0.22);
+  --scrollbar-thumb: #c8c7c0;
+  --scrollbar-thumb-hover: #a6a59d;
+  --portrait-filter: invert(1) grayscale(100%) contrast(1.3) brightness(1.04);
+  --portrait-tint: rgba(59, 130, 182, 0.12);
+  --portrait-blend: multiply;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -23,31 +49,81 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
     Monaco, Consolas, monospace;
+  --font-pixel: var(--font-pixel), var(--font-jetbrains-mono), monospace;
+  --font-serif: var(--font-serif), Georgia, Cambria, "Times New Roman", serif;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel), var(--font-jetbrains-mono), monospace;
+}
+
+.font-serif {
+  font-family: var(--font-serif), Georgia, Cambria, "Times New Roman", serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
 }
 
 html {
-  color-scheme: dark;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   scroll-behavior: smooth;
 }
 
 body {
+  position: relative;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Terminal mode: ultra-subtle film grain overlay */
+html[data-theme="terminal"] body::before,
+html:not([data-theme]) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: radial-gradient(
+      rgba(230, 240, 236, 0.9) 0.5px,
+      transparent 0.5px
+    ),
+    radial-gradient(rgba(127, 227, 179, 0.6) 0.5px, transparent 0.5px);
+  background-size: 4px 4px, 6px 6px;
+  background-position: 0 0, 2px 2px;
+}
+
+/* Paper Studio mode: subtle drafting paper grid texture */
+html[data-theme="paper"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      to right,
+      rgba(20, 23, 22, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(20, 23, 22, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 ::selection {
-  background-color: rgba(127, 227, 179, 0.28);
-  color: #e6f0ec;
+  background-color: var(--selection-bg);
+  color: var(--text-primary);
 }
 
-/* Subtle dark scrollbars */
+/* Subtle theme-aware scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #22332e #0b0f0e;
+  scrollbar-color: var(--scrollbar-thumb) var(--bg-primary);
 }
 
 ::-webkit-scrollbar {
@@ -56,16 +132,45 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0f0e;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #22332e;
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #314a42;
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Portrait theme adaptation & scanline sweep */
+.ascii-portrait-img {
+  filter: var(--portrait-filter);
+  transition: filter 220ms ease, transform 300ms ease;
+}
+
+.ascii-portrait-tint {
+  background-color: var(--portrait-tint);
+  mix-blend-mode: var(--portrait-blend);
+}
+
+html[data-theme="paper"] #hero-3d-canvas {
+  opacity: 0.16;
+  filter: invert(1) hue-rotate(165deg) saturate(1.15);
+}
+
+@keyframes scanline-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+.group:hover .portrait-scanline {
+  animation: scanline-sweep 1.4s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
