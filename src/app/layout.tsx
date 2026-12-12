@@ -51,9 +51,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="terminal"
       suppressHydrationWarning
-      className={`${inter.variable} ${jetbrainsMono.variable} ${pixelifySans.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${pixelifySans.variable} ${instrumentSerif.variable} antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-background text-foreground">
+      <body className="flex min-h-screen flex-col bg-background text-foreground">
         <ThemeProvider>
           <SmoothScrollProvider>
             <Navbar />

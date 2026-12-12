@@ -51,9 +51,16 @@ export function KeyboardHudBar() {
   });
 
   useMotionValueEvent(smoothScroll, "change", (latest) => {
-    const clamped = Math.max(0, Math.min(100, Math.round(latest * 100)));
+    const clamped = Math.min(100, Math.max(0, Math.round(latest * 100)));
     setScrollPercent(clamped);
   });
+
+  useEffect(() => {
+    const resetTimer = window.setTimeout(() => {
+      setScrollPercent(0);
+    }, 0);
+    return () => window.clearTimeout(resetTimer);
+  }, [pathname]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {

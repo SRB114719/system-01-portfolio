@@ -73,16 +73,21 @@ html[data-theme="paper"] {
 }
 
 html {
+  height: auto;
+  min-height: 100%;
+  overflow-x: clip;
   background-color: var(--bg-primary);
   color: var(--text-primary);
 }
 
 body {
   position: relative;
+  height: auto;
+  min-height: 100%;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 180ms ease, color 180ms ease;
 }
 
