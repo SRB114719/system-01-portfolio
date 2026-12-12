@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   motion,
@@ -11,10 +11,10 @@ import {
 import { useTheme } from "@/components/navigation/ThemeProvider";
 
 const HUD_ROUTES = [
-  { key: "h", badge: "^H", label: "HOME", href: "/" },
-  { key: "p", badge: "^P", label: "PROJECTS", href: "/projects" },
-  { key: "s", badge: "^S", label: "SKILLS", href: "/skills" },
-  { key: "a", badge: "^A", label: "ABOUT", href: "/about" },
+  { key: "h", badge: "[H]", label: "HOME", href: "/" },
+  { key: "p", badge: "[P]", label: "PROJECTS", href: "/projects" },
+  { key: "s", badge: "[S]", label: "SKILLS", href: "/skills" },
+  { key: "a", badge: "[A]", label: "ABOUT", href: "/about" },
 ] as const;
 
 const KEYBOARD_ROUTES: Record<string, string> = {
@@ -80,13 +80,13 @@ export function KeyboardHudBar() {
 
   return (
     <aside
-      aria-label="Keyboard navigation HUD"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-background/95 backdrop-blur-md print:hidden"
+      aria-label="Keyboard telemetry footer"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle bg-background/85 backdrop-blur-md print:hidden"
     >
-      {/* Hairline Precision Scroll Progress Bar */}
+      {/* Whisper-Thin Hairline Scroll Progress Bar */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-border-subtle/50"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-border-subtle/40"
       >
         <motion.div
           style={{ scaleX: smoothScroll }}
@@ -94,55 +94,50 @@ export function KeyboardHudBar() {
         />
       </div>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 font-mono text-[11px] sm:px-6 lg:px-8">
-        {/* Route Shortcuts */}
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          {HUD_ROUTES.map((item) => {
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 font-mono text-[11px] tracking-widest sm:px-6 lg:px-8">
+        {/* Left: Inline Bracketed Shortcuts (Zero Boxes) */}
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-muted">
+          {HUD_ROUTES.map((item, idx) => {
             const active = isActive(item.href);
             return (
-              <button
-                key={item.href}
-                type="button"
-                onClick={() => router.push(item.href)}
-                aria-current={active ? "page" : undefined}
-                className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  active
-                    ? "border-accent bg-elevated text-accent"
-                    : "border-border-subtle bg-surface text-muted hover:border-accent/60 hover:text-foreground"
-                }`}
-              >
-                <kbd
-                  className={`rounded-xs border px-1 text-[10px] font-semibold ${
-                    active
-                      ? "border-accent/50 bg-background text-accent"
-                      : "border-border-subtle bg-background text-accent-warm"
+              <Fragment key={item.href}>
+                {idx > 0 && (
+                  <span aria-hidden="true" className="text-border-subtle">
+                    ·
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => router.push(item.href)}
+                  aria-current={active ? "page" : undefined}
+                  className={`inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                    active ? "text-accent" : "text-muted hover:text-foreground"
                   }`}
                 >
-                  {item.badge}
-                </kbd>
-                <span className="hidden xs:inline sm:inline">{item.label}</span>
-              </button>
+                  <span className={active ? "text-accent" : "text-accent-warm"}>
+                    {item.badge}
+                  </span>
+                  <span className="hidden sm:inline">{item.label}</span>
+                </button>
+              </Fragment>
             );
           })}
         </div>
 
-        {/* Right: Live Scroll Telemetry + Mode + ^I INVERT */}
-        <div className="flex items-center gap-3">
+        {/* Right: Minimal Scroll Telemetry | [I] INVERT */}
+        <div className="flex items-center gap-3 text-[11px] text-muted">
           <span
             aria-label={`Scroll progress ${scrollPercent} percent`}
-            className="hidden text-[10px] tracking-widest text-muted sm:inline"
+            className="hidden sm:inline"
           >
-            SCROLL {"//"}{" "}
-            <span className="text-accent">
+            SCROLL{" "}
+            <span className="text-foreground">
               {String(scrollPercent).padStart(2, "0")}%
             </span>
           </span>
 
-          <span className="hidden text-[10px] tracking-widest text-muted md:inline">
-            MODE:{" "}
-            <span className="text-foreground">
-              {theme === "terminal" ? "TERMINAL" : "PAPER_STUDIO"}
-            </span>
+          <span aria-hidden="true" className="hidden text-border-subtle sm:inline">
+            |
           </span>
 
           <button
@@ -152,12 +147,10 @@ export function KeyboardHudBar() {
               theme === "terminal" ? "paper studio" : "terminal"
             } theme`}
             aria-pressed={theme === "paper"}
-            className="inline-flex items-center gap-1.5 rounded-sm border border-accent/60 bg-elevated px-2.5 py-1 font-semibold tracking-wider text-accent transition-colors hover:border-accent hover:bg-accent/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            <span className="text-accent-warm">[</span>
-            <kbd className="text-[10px]">^I</kbd>
+            <span className="text-accent">[I]</span>
             <span>INVERT</span>
-            <span className="text-accent-warm">]</span>
           </button>
         </div>
       </div>

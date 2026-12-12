@@ -18,9 +18,9 @@ type ThemePalette = {
 };
 
 const TERMINAL_PALETTE: ThemePalette = {
-  bg: "#0B0F0E",
+  bg: "#090D0C",
   primary: "#7FE3B3",
-  secondary: "#F5B041",
+  secondary: "#A7F3D0",
   terrainOpacity: 0.2,
   coreOpacity: 0.34,
   ringOpacity: 0.28,
@@ -29,9 +29,9 @@ const TERMINAL_PALETTE: ThemePalette = {
 };
 
 const PAPER_PALETTE: ThemePalette = {
-  bg: "#ECEBE6",
+  bg: "#F2F1ED",
   primary: "#2563EB",
-  secondary: "#141716",
+  secondary: "#0F766E",
   terrainOpacity: 0.14,
   coreOpacity: 0.24,
   ringOpacity: 0.2,
@@ -165,10 +165,10 @@ function StaticGridFallback({ mode }: { mode: "terminal" | "paper" }) {
     <div
       className="h-full w-full"
       style={{
-        backgroundColor: isPaper ? "#ECEBE6" : "#0B0F0E",
+        backgroundColor: isPaper ? "#F2F1ED" : "#090D0C",
         backgroundImage: isPaper
-          ? "radial-gradient(ellipse 75% 60% at 50% 40%, rgba(37, 99, 235, 0.08), rgba(236, 235, 230, 0.92) 75%), linear-gradient(to right, rgba(20, 23, 22, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(20, 23, 22, 0.05) 1px, transparent 1px)"
-          : "radial-gradient(ellipse 75% 60% at 50% 40%, rgba(127, 227, 179, 0.12), rgba(22, 34, 31, 0.35) 45%, rgba(11, 15, 14, 0.98) 80%), linear-gradient(to right, rgba(127, 227, 179, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(127, 227, 179, 0.06) 1px, transparent 1px)",
+          ? "radial-gradient(ellipse 75% 60% at 50% 40%, rgba(37, 99, 235, 0.08), rgba(242, 241, 237, 0.92) 75%), linear-gradient(to right, rgba(20, 23, 22, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(20, 23, 22, 0.05) 1px, transparent 1px)"
+          : "radial-gradient(ellipse 75% 60% at 50% 40%, rgba(127, 227, 179, 0.12), rgba(22, 34, 31, 0.35) 45%, rgba(9, 13, 12, 0.98) 80%), linear-gradient(to right, rgba(127, 227, 179, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(127, 227, 179, 0.06) 1px, transparent 1px)",
         backgroundSize: "100% 100%, 40px 40px, 40px 40px",
       }}
     />
@@ -588,8 +588,8 @@ export default function WireframeWorld() {
         style={{
           background:
             mode === "paper"
-              ? "radial-gradient(ellipse 80% 70% at 50% 45%, rgba(236, 235, 230, 0.08) 0%, rgba(236, 235, 230, 0.55) 100%)"
-              : "radial-gradient(ellipse 80% 70% at 50% 45%, rgba(11, 15, 14, 0.12) 0%, rgba(11, 15, 14, 0.72) 100%)",
+              ? "radial-gradient(ellipse 80% 70% at 50% 45%, rgba(242, 241, 237, 0.08) 0%, rgba(242, 241, 237, 0.55) 100%)"
+              : "radial-gradient(ellipse 80% 70% at 50% 45%, rgba(9, 13, 12, 0.12) 0%, rgba(9, 13, 12, 0.72) 100%)",
         }}
       />
     </div>

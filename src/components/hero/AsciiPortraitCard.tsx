@@ -44,45 +44,45 @@ export function AsciiPortraitCard() {
             ? undefined
             : { rotateX, rotateY, transformStyle: "preserve-3d" }
         }
-        className="group relative flex flex-col border border-border-subtle bg-surface/95 p-3 transition-colors hover:border-accent/70"
+        className="group relative flex flex-col p-3"
       >
-        {/* Corner Crosshair Brackets */}
+        {/* Crisp L-Shaped Registration Marks (┌ ┐ └ ┘) */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-2.5 -left-1.5 font-mono text-xs leading-none text-accent"
+          className="pointer-events-none absolute top-0 left-0 font-mono text-sm leading-none text-accent/80 transition-colors group-hover:text-accent"
         >
-          +
+          ┌
         </span>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-2.5 -right-1.5 font-mono text-xs leading-none text-accent"
+          className="pointer-events-none absolute top-0 right-0 font-mono text-sm leading-none text-accent/80 transition-colors group-hover:text-accent"
         >
-          +
+          ┐
         </span>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-2.5 -left-1.5 font-mono text-xs leading-none text-accent"
+          className="pointer-events-none absolute bottom-0 left-0 font-mono text-sm leading-none text-accent/80 transition-colors group-hover:text-accent"
         >
-          +
+          └
         </span>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-1.5 -bottom-2.5 font-mono text-xs leading-none text-accent"
+          className="pointer-events-none absolute right-0 bottom-0 font-mono text-sm leading-none text-accent/80 transition-colors group-hover:text-accent"
         >
-          +
+          ┘
         </span>
 
-        {/* Top Telemetry Bar */}
-        <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-border-subtle pb-2 font-mono text-[10px] tracking-widest text-muted">
+        {/* Borderless Top Metadata */}
+        <div className="mb-2.5 flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em] text-muted">
           <span className="text-foreground">SUBJECT {"//"} SHRAU</span>
-          <span className="text-accent-warm">RES {"//"} 2145x2760</span>
+          <span className="text-accent-warm">ASCII_LINE {"//"} 01</span>
         </div>
 
-        {/* Portrait Frame */}
-        <div className="ascii-portrait-frame relative aspect-[2145/2760] w-full overflow-hidden border border-border-subtle">
+        {/* Floating Portrait Canvas */}
+        <div className="ascii-portrait-frame relative aspect-[2145/2760] w-full overflow-hidden">
           <Image
             src="/images/shrau-ascii.png"
-            alt="ASCII dithered self-portrait of Shrau"
+            alt="ASCII line-art self-portrait of Shrau"
             width={2145}
             height={2760}
             priority
@@ -103,13 +103,10 @@ export function AsciiPortraitCard() {
           />
         </div>
 
-        {/* Bottom Telemetry Bar */}
-        <figcaption className="mt-2.5 flex items-center justify-between gap-2 border-t border-border-subtle pt-2 font-mono text-[10px] tracking-widest text-muted">
-          <span>MODE {"//"} ASCII_DITHER</span>
-          <span className="inline-flex items-center gap-1.5 text-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            VERIFIED
-          </span>
+        {/* Borderless Bottom Telemetry */}
+        <figcaption className="mt-2.5 flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em] text-muted">
+          <span>2145×2760</span>
+          <span className="text-accent">● VERIFIED</span>
         </figcaption>
       </motion.figure>
     </div>

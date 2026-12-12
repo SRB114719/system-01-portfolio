@@ -2,39 +2,39 @@
 
 :root,
 html[data-theme="terminal"] {
-  --bg-primary: #0b0f0e;
-  --bg-surface: #111917;
-  --bg-elevated: #16221f;
-  --border-subtle: #22332e;
+  --bg-primary: #090d0c;
+  --bg-surface: rgba(17, 25, 23, 0.58);
+  --bg-elevated: rgba(22, 34, 31, 0.75);
+  --border-subtle: rgba(127, 227, 179, 0.18);
   --accent-primary: #7fe3b3;
-  --accent-secondary: #f5b041;
-  --text-primary: #e6f0ec;
-  --text-muted: #8fa69e;
-  --text-secondary: #8fa69e;
-  --selection-bg: rgba(127, 227, 179, 0.28);
-  --scrollbar-thumb: #22332e;
-  --scrollbar-thumb-hover: #314a42;
-  --portrait-frame-bg: #0b0f0e;
+  --accent-secondary: #a7f3d0;
+  --text-primary: #e8f0ed;
+  --text-muted: #7c938b;
+  --text-secondary: #7c938b;
+  --selection-bg: rgba(127, 227, 179, 0.24);
+  --scrollbar-thumb: rgba(127, 227, 179, 0.24);
+  --scrollbar-thumb-hover: rgba(127, 227, 179, 0.42);
+  --portrait-frame-bg: #090d0c;
   --portrait-filter: invert(1) contrast(1.25) brightness(1.06);
   --portrait-img-blend: screen;
-  --portrait-tint: rgba(127, 227, 179, 0.18);
+  --portrait-tint: rgba(127, 227, 179, 0.16);
   --portrait-blend: multiply;
   color-scheme: dark;
 }
 
 html[data-theme="paper"] {
-  --bg-primary: #ecebe6;
-  --bg-surface: #faf9f6;
-  --bg-elevated: #e2e1db;
-  --border-subtle: #b8b7b0;
+  --bg-primary: #f2f1ed;
+  --bg-surface: rgba(250, 249, 246, 0.68);
+  --bg-elevated: rgba(235, 233, 227, 0.85);
+  --border-subtle: rgba(20, 23, 22, 0.16);
   --accent-primary: #2563eb;
-  --accent-secondary: #d97706;
+  --accent-secondary: #0f766e;
   --text-primary: #141716;
-  --text-muted: #4a524f;
-  --text-secondary: #4a524f;
+  --text-muted: #5c6460;
+  --text-secondary: #5c6460;
   --selection-bg: rgba(37, 99, 235, 0.18);
-  --scrollbar-thumb: #b8b7b0;
-  --scrollbar-thumb-hover: #8f8e86;
+  --scrollbar-thumb: rgba(20, 23, 22, 0.2);
+  --scrollbar-thumb-hover: rgba(20, 23, 22, 0.36);
   --portrait-frame-bg: #faf9f6;
   --portrait-filter: contrast(1.18);
   --portrait-img-blend: multiply;
@@ -96,7 +96,7 @@ html:not([data-theme]) body::before {
   pointer-events: none;
   opacity: 0.025;
   background-image: radial-gradient(
-      rgba(230, 240, 236, 0.9) 0.5px,
+      rgba(232, 240, 237, 0.9) 0.5px,
       transparent 0.5px
     ),
     radial-gradient(rgba(127, 227, 179, 0.6) 0.5px, transparent 0.5px);
@@ -113,10 +113,10 @@ html[data-theme="paper"] body::before {
   pointer-events: none;
   background-image: linear-gradient(
       to right,
-      rgba(20, 23, 22, 0.045) 1px,
+      rgba(20, 23, 22, 0.04) 1px,
       transparent 1px
     ),
-    linear-gradient(to bottom, rgba(20, 23, 22, 0.045) 1px, transparent 1px);
+    linear-gradient(to bottom, rgba(20, 23, 22, 0.04) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 

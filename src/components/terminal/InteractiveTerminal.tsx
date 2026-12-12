@@ -139,7 +139,7 @@ export function InteractiveTerminal() {
         `Modules:  ${publishedCount} published · ${skillGroups.length} skill domains`
       );
       pushLine("output", "UI:       Next.js 16 · Tailwind v4 · Three.js");
-      pushLine("output", "Themes:   Terminal (#0B0F0E) | Paper Studio (#ECEBE6)");
+      pushLine("output", "Themes:   Terminal (#090D0C) | Paper Studio (#F2F1ED)");
     } else if (normalized === "uname -a" || normalized === "uname") {
       pushLine(
         "output",
@@ -185,7 +185,7 @@ export function InteractiveTerminal() {
       <div className="flex items-center justify-between border-b border-[#263531] bg-[#1B2321] px-4 py-2.5">
         <div className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-full bg-[#31443F]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#F5B041]/80" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#A7F3D0]/70" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#7FE3B3]/85" />
         </div>
         <div className="flex items-center gap-1.5 font-mono text-xs text-[#9CB2AA]">
@@ -212,7 +212,7 @@ export function InteractiveTerminal() {
                 : line.type === "accent"
                   ? "text-[#7FE3B3]"
                   : line.type === "error"
-                    ? "text-[#F5B041]"
+                    ? "text-[#A7F3D0]"
                     : "text-[#9CB2AA]"
             }`}
           >

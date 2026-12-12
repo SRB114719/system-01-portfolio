@@ -15,7 +15,7 @@ const BOOT_LINES = [
   {
     tag: "[READY]",
     text: "WORKSTATION ONLINE",
-    accent: "text-[#F5B041]",
+    accent: "text-[#A7F3D0]",
   },
 ] as const;
 

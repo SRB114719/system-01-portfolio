@@ -57,11 +57,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider>
           <SmoothScrollProvider>
             <Navbar />
-            <main className="relative z-10 flex-1 pb-14">
+            <main className="relative z-10 flex-1 pb-14 lg:pl-44">
               <PageTransition>{children}</PageTransition>
             </main>
-            <footer className="relative z-10 border-t border-border-subtle bg-background pb-14">
-              <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 font-mono text-xs text-muted sm:flex-row sm:px-6 lg:px-8">
+            <footer className="relative z-10 border-t border-border-subtle bg-background/80 pb-14 backdrop-blur-xs lg:pl-44">
+              <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 font-mono text-xs text-muted sm:flex-row sm:px-6 lg:px-8">
                 <p>SYSTEM / 01 · Shrau · Built with Next.js</p>
                 <p className="text-[11px] text-muted">
                   STATUS: <span className="text-accent">NOMINAL</span>
