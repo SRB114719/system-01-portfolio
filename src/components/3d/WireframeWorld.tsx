@@ -47,35 +47,28 @@ type Waypoint = {
   lookAt: [number, number, number];
 };
 
-// 4 Scroll Waypoints: Hero -> Manifesto -> Workstation -> Featured Modules
+// 3 Scroll Waypoints: Hero -> Waypoint 01 (Rigor) -> Waypoint 02 (Craft & Colophon)
 const WAYPOINTS: Waypoint[] = [
   {
-    pos: [2.35, 0.35, -1.6],
-    rot: [0.35, 0.2, 0.1],
+    pos: [2.4, 0.35, -1.6],
+    rot: [0.32, 0.25, 0.08],
     scale: 1.0,
     camPos: [0, 1.85, 8.2],
     lookAt: [0, -0.35, -3.2],
   },
   {
-    pos: [-2.15, 0.85, -1.1],
-    rot: [0.95, 1.75, -0.25],
+    pos: [2.05, 0.7, -0.75],
+    rot: [1.15, 2.25, -0.22],
+    scale: 1.18,
+    camPos: [-0.65, 2.05, 7.25],
+    lookAt: [0.35, 0.1, -2.1],
+  },
+  {
+    pos: [-1.85, 0.45, -1.1],
+    rot: [2.1, 4.55, 0.2],
     scale: 1.08,
-    camPos: [-0.55, 2.2, 7.6],
-    lookAt: [-0.35, 0.05, -2.6],
-  },
-  {
-    pos: [1.95, -0.05, -0.7],
-    rot: [1.55, 3.2, 0.3],
-    scale: 1.12,
-    camPos: [0.45, 1.55, 7.1],
-    lookAt: [0.35, -0.2, -2.2],
-  },
-  {
-    pos: [0.0, 0.9, -2.1],
-    rot: [2.25, 4.85, -0.15],
-    scale: 0.95,
-    camPos: [0, 2.35, 8.6],
-    lookAt: [0, 0.1, -3.4],
+    camPos: [0.55, 1.7, 7.65],
+    lookAt: [-0.35, 0.05, -2.5],
   },
 ];
 
