@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download, FileWarning, Printer } from "lucide-react";
+import { Download, Printer } from "lucide-react";
 import { projects } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
 
@@ -76,9 +76,9 @@ export function ResumeTracks({ hasQePdf, hasDePdf }: ResumeTracksProps) {
   };
 
   return (
-    <div className="space-y-10">
-      {/* Track Selector Cards */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+    <div className="space-y-12">
+      {/* Open Architectural Track Selector Plates */}
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
         {TRACKS.map((track) => {
           const isSelected = track.id === selectedTrack;
           const pdfReady = isPdfAvailable(track.id);
@@ -86,16 +86,18 @@ export function ResumeTracks({ hasQePdf, hasDePdf }: ResumeTracksProps) {
           return (
             <div
               key={track.id}
-              className={`flex flex-col justify-between border p-6 transition-colors ${
+              className={`flex flex-col justify-between border-y py-6 transition-colors sm:px-3 ${
                 isSelected
-                  ? "border-accent bg-elevated"
-                  : "border-border-subtle bg-surface hover:border-accent/50"
+                  ? "border-accent bg-surface/60"
+                  : "border-border-subtle hover:border-accent/50"
               }`}
             >
               <div>
-                <div className="mb-2 flex items-center justify-between gap-2 font-mono text-[11px]">
+                <div className="mb-2 flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em]">
                   <span className="text-accent-warm">{track.code}</span>
-                  {isSelected && <span className="text-accent">SELECTED</span>}
+                  {isSelected && (
+                    <span className="text-accent">● SELECTED</span>
+                  )}
                 </div>
 
                 <h2 className="font-mono text-lg font-semibold text-foreground">
@@ -109,37 +111,35 @@ export function ResumeTracks({ hasQePdf, hasDePdf }: ResumeTracksProps) {
                 </p>
               </div>
 
-              <div className="mt-5 space-y-2.5 border-t border-border-subtle pt-4">
+              <div className="mt-5 space-y-3 border-t border-border-subtle/70 pt-4">
                 <button
                   type="button"
                   onClick={() => setSelectedTrack(track.id)}
-                  className={`w-full border px-3.5 py-2 font-mono text-xs font-medium tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`font-mono text-xs tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isSelected
-                      ? "border-accent bg-accent/15 text-accent"
-                      : "border-border-subtle bg-background text-foreground hover:border-accent/60 hover:text-accent"
+                      ? "font-semibold text-accent"
+                      : "text-foreground hover:text-accent"
                   }`}
                 >
-                  {isSelected ? "Previewing Track" : "Preview This Track"}
+                  {isSelected ? "▸ PREVIEWING TRACK" : "↗ PREVIEW THIS TRACK"}
                 </button>
 
                 {track.fileName &&
                   (pdfReady ? (
-                    <a
-                      href={`/resume/${track.fileName}`}
-                      download={track.fileName}
-                      className="inline-flex w-full items-center justify-center gap-2 border border-accent/60 bg-background px-3.5 py-2 font-mono text-xs text-accent transition-colors hover:bg-accent/15"
-                    >
-                      <Download className="h-3.5 w-3.5" />
-                      Download {track.fileName}
-                    </a>
-                  ) : (
-                    <div className="flex items-start gap-2 border border-dashed border-accent-warm/50 bg-background px-3 py-2 font-mono text-[10px] leading-relaxed text-accent-warm">
-                      <FileWarning className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                      <span>
-                        [ PDF PENDING UPLOAD — DROP {track.fileName} IN
-                        public/resume/ ]
-                      </span>
+                    <div>
+                      <a
+                        href={`/resume/${track.fileName}`}
+                        download={track.fileName}
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:text-foreground"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        Download {track.fileName}
+                      </a>
                     </div>
+                  ) : (
+                    <p className="font-mono text-[10px] leading-relaxed tracking-wider text-muted">
+                      [ PDF PENDING — DROP {track.fileName} IN public/resume/ ]
+                    </p>
                   ))}
               </div>
             </div>
@@ -147,14 +147,14 @@ export function ResumeTracks({ hasQePdf, hasDePdf }: ResumeTracksProps) {
         })}
       </div>
 
-      {/* Print / Save-as-PDF Resume Preview */}
-      <section className="border border-border-subtle bg-surface p-6 sm:p-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-5">
+      {/* Print / Save-as-PDF Open Resume Preview */}
+      <section className="border-t border-border-subtle pt-8">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-5">
           <div>
-            <p className="font-mono text-xs tracking-widest text-accent-warm">
+            <p className="font-mono text-[11px] tracking-[0.2em] text-accent-warm">
               LIVE_PREVIEW {"//"} {activeTrack.title.toUpperCase()}
             </p>
-            <h3 className="mt-1 font-mono text-xl font-semibold text-foreground">
+            <h3 className="mt-1 font-pixel text-2xl font-semibold text-foreground sm:text-3xl">
               Shrau — Computer Engineering Student
             </h3>
             <p className="font-mono text-xs text-muted">
@@ -165,27 +165,31 @@ export function ResumeTracks({ hasQePdf, hasDePdf }: ResumeTracksProps) {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-2 border border-accent bg-accent/15 px-4 py-2 font-mono text-xs font-semibold tracking-wider text-accent transition-colors hover:bg-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent print:hidden"
+            className="group relative inline-flex items-center gap-2 pb-1 font-mono text-xs font-semibold tracking-widest text-accent transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent print:hidden"
           >
-            <Printer className="h-4 w-4" />
-            Print / Save as PDF
+            <Printer className="h-3.5 w-3.5" />
+            <span>PRINT / SAVE AS PDF</span>
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-px bg-accent"
+            />
           </button>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-8">
           {/* Summary */}
           <div>
-            <h4 className="mb-2 font-mono text-xs font-semibold tracking-widest text-accent">
+            <h4 className="mb-2 font-mono text-xs font-semibold tracking-[0.2em] text-accent">
               SUMMARY
             </h4>
-            <p className="text-sm leading-relaxed text-foreground/90">
+            <p className="max-w-3xl text-sm leading-relaxed text-foreground/90">
               {activeTrack.focusSummary}
             </p>
           </div>
 
           {/* Skills */}
-          <div>
-            <h4 className="mb-3 font-mono text-xs font-semibold tracking-widest text-accent">
+          <div className="border-t border-border-subtle pt-6">
+            <h4 className="mb-3 font-mono text-xs font-semibold tracking-[0.2em] text-accent">
               CORE_SKILLS
             </h4>
             <div className="space-y-2.5 text-sm">
@@ -206,16 +210,13 @@ export function ResumeTracks({ hasQePdf, hasDePdf }: ResumeTracksProps) {
           </div>
 
           {/* Projects */}
-          <div>
-            <h4 className="mb-3 font-mono text-xs font-semibold tracking-widest text-accent">
+          <div className="border-t border-border-subtle pt-6">
+            <h4 className="mb-4 font-mono text-xs font-semibold tracking-[0.2em] text-accent">
               SELECTED_PROJECTS
             </h4>
-            <div className="space-y-4">
+            <div className="divide-y divide-border-subtle">
               {publishedProjects.map((project) => (
-                <div
-                  key={project.slug}
-                  className="border border-border-subtle bg-background/70 p-4"
-                >
+                <div key={project.slug} className="py-4 first:pt-0">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-mono text-sm font-semibold text-foreground">
                       {project.title}
@@ -224,10 +225,10 @@ export function ResumeTracks({ hasQePdf, hasDePdf }: ResumeTracksProps) {
                       {project.category} · {project.status}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-sm text-muted">
+                  <p className="mt-1 text-sm text-muted">
                     {project.description}
                   </p>
-                  <p className="mt-2 font-mono text-[11px] text-accent">
+                  <p className="mt-1.5 font-mono text-[11px] text-accent">
                     {project.technologies.join(" · ")}
                   </p>
                 </div>
@@ -236,8 +237,8 @@ export function ResumeTracks({ hasQePdf, hasDePdf }: ResumeTracksProps) {
           </div>
 
           {/* Education */}
-          <div>
-            <h4 className="mb-2 font-mono text-xs font-semibold tracking-widest text-accent">
+          <div className="border-t border-border-subtle pt-6">
+            <h4 className="mb-2 font-mono text-xs font-semibold tracking-[0.2em] text-accent">
               EDUCATION
             </h4>
             <p className="font-mono text-sm font-medium text-foreground">

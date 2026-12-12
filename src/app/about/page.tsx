@@ -1,15 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Database,
-  MapPin,
-  Paperclip,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { MapPin, Paperclip } from "lucide-react";
 import { experienceMilestones } from "@/data/experience";
 
 export const metadata: Metadata = {
@@ -20,19 +12,19 @@ export const metadata: Metadata = {
 
 const PILLARS = [
   {
-    icon: ShieldCheck,
+    code: "01",
     title: "Verify Systematically",
     description:
       "Quality is built in, not bolted on. I design clear test cases, automated API/UI checks, and release gates that catch regressions early.",
   },
   {
-    icon: Database,
+    code: "02",
     title: "Design for Data Integrity",
     description:
       "Reliable systems depend on clean schemas, explicit constraints, and repeatable validation pipelines that keep downstream data trustworthy.",
   },
   {
-    icon: CheckCircle2,
+    code: "03",
     title: "Build with Clarity",
     description:
       "I favor readable architecture, strict typing, and well-scoped modules so software stays easy to reason about, debug, and evolve.",
@@ -44,17 +36,17 @@ const SPECS = [
   { label: "TRACK", value: "Quality & Data Engineering" },
   { label: "DEGREE", value: "Computer Engineering" },
   { label: "STACK", value: "Python · SQL · TypeScript · Next.js" },
-  { label: "STATUS", value: "OPEN FOR OPPORTUNITIES" },
+  { label: "STATUS", value: "● OPEN FOR OPPORTUNITIES" },
 ] as const;
 
 export default function AboutPage() {
   const milestones = experienceMilestones.filter((item) => item.published);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       {/* Page Header */}
       <header className="mb-12 space-y-3 border-b border-border-subtle pb-8">
-        <p className="font-mono text-xs tracking-widest text-accent-warm">
+        <p className="font-mono text-xs tracking-[0.2em] text-accent-warm">
           04 {"//"} SYSTEM_DOSSIER
         </p>
         <h1 className="font-pixel text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
@@ -67,21 +59,47 @@ export default function AboutPage() {
       </header>
 
       {/* Two-Column Studio Dossier Spread */}
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-        {/* Left Column: Paperclip-Pinned Engineer ID Card */}
+      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+        {/* Left Column: Registration-Mark Engineer ID Card */}
         <aside className="lg:sticky lg:top-24 lg:col-span-4">
-          <div className="relative border border-border-subtle bg-surface p-5 shadow-sm">
-            {/* Paperclip Pin Accent */}
-            <div
+          <div className="group relative p-4">
+            {/* Crisp L-Shaped Registration Marks (┌ ┐ └ ┘) */}
+            <span
               aria-hidden="true"
-              className="absolute -top-3.5 right-6 inline-flex items-center gap-1 border border-border-subtle bg-elevated px-2.5 py-1 font-mono text-[10px] tracking-widest text-accent-warm"
+              className="pointer-events-none absolute top-0 left-0 font-mono text-sm leading-none text-accent/80"
             >
-              <Paperclip className="h-3.5 w-3.5 -rotate-12" />
-              ID_CARD // 01
+              ┌
+            </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 right-0 font-mono text-sm leading-none text-accent/80"
+            >
+              ┐
+            </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 font-mono text-sm leading-none text-accent/80"
+            >
+              └
+            </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 bottom-0 font-mono text-sm leading-none text-accent/80"
+            >
+              ┘
+            </span>
+
+            {/* Top Pinned Metadata */}
+            <div className="mb-3 flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em] text-muted">
+              <span className="inline-flex items-center gap-1.5 text-accent">
+                <Paperclip className="h-3 w-3 -rotate-12" />
+                ID_CARD {"//"} 01
+              </span>
+              <span>ASCII_LINE</span>
             </div>
 
             {/* Portrait */}
-            <div className="ascii-portrait-frame relative mt-2 aspect-[2145/2760] w-full overflow-hidden border border-border-subtle">
+            <div className="ascii-portrait-frame relative aspect-[2145/2760] w-full overflow-hidden">
               <Image
                 src="/images/shrau-ascii.png"
                 alt="ASCII portrait of Shrau"
@@ -127,12 +145,12 @@ export default function AboutPage() {
           </div>
         </aside>
 
-        {/* Right Column: Field Notes, Creative Corner & Chronological Log */}
+        {/* Right Column: Open-Hairline Field Notes, Creative Corner & Chronological Log */}
         <div className="space-y-12 lg:col-span-8">
           {/* Engineering Approach */}
-          <section className="space-y-5">
+          <section className="space-y-6">
             <div className="border-b border-border-subtle pb-3">
-              <p className="font-mono text-[11px] tracking-widest text-accent">
+              <p className="font-mono text-[11px] tracking-[0.2em] text-accent">
                 SECTION_01 {"//"} FIELD_NOTES
               </p>
               <h2 className="mt-1 font-serif text-3xl italic text-foreground">
@@ -154,33 +172,30 @@ export default function AboutPage() {
               predictable data models.
             </p>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {PILLARS.map((pillar) => {
-                const Icon = pillar.icon;
-                return (
-                  <div
-                    key={pillar.title}
-                    className="border border-border-subtle bg-surface p-5"
-                  >
-                    <div className="mb-3 inline-flex border border-border-subtle bg-elevated p-2 text-accent">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <h3 className="mb-1.5 font-mono text-xs font-semibold text-foreground">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs leading-relaxed text-muted">
-                      {pillar.description}
-                    </p>
-                  </div>
-                );
-              })}
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+              {PILLARS.map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="border-t border-border-subtle pt-4"
+                >
+                  <p className="mb-2 font-mono text-[10px] tracking-[0.2em] text-accent-warm">
+                    {pillar.code} {"//"} PRINCIPLE
+                  </p>
+                  <h3 className="mb-1.5 font-mono text-xs font-semibold text-foreground">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-muted">
+                    {pillar.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </section>
 
           {/* Creative Corner */}
           <section className="space-y-4">
             <div className="border-b border-border-subtle pb-3">
-              <p className="font-mono text-[11px] tracking-widest text-accent-warm">
+              <p className="font-mono text-[11px] tracking-[0.2em] text-accent-warm">
                 SECTION_02 {"//"} STUDIO_CRAFT
               </p>
               <h2 className="mt-1 font-serif text-3xl italic text-foreground">
@@ -188,19 +203,16 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <div className="border border-border-subtle bg-surface p-6">
-              <div className="mb-3 flex items-center gap-2 font-mono text-xs text-accent">
-                <Sparkles className="h-4 w-4" />
-                <span>UI SYSTEMS · TYPOGRAPHY · INTERACTION</span>
-              </div>
+            <div className="space-y-3 border-b border-border-subtle pb-6">
+              <p className="font-mono text-[11px] tracking-[0.18em] text-accent">
+                UI SYSTEMS / TYPOGRAPHY / INTERACTION
+              </p>
               <p className="text-sm leading-relaxed text-muted sm:text-base">
                 Beyond test suites and relational schemas, I care deeply about
                 visual craft — pairing utilitarian terminal interfaces, ASCII
-                dithering, and editorial typography so technical tools feel
-                intentional and memorable rather than generic. Press{" "}
-                <kbd className="border border-border-subtle bg-background px-1.5 py-0.5 font-mono text-xs text-accent-warm">
-                  I
-                </kbd>{" "}
+                line-art dithering, and editorial typography so technical tools
+                feel intentional and memorable rather than generic. Press{" "}
+                <span className="font-mono text-xs text-accent">[I]</span>{" "}
                 anywhere on this site to flip between dark workstation and
                 archival drafting-paper mode.
               </p>
@@ -210,7 +222,7 @@ export default function AboutPage() {
           {/* Chronological Log */}
           <section className="space-y-6">
             <div className="border-b border-border-subtle pb-3">
-              <p className="font-mono text-[11px] tracking-widest text-accent">
+              <p className="font-mono text-[11px] tracking-[0.2em] text-accent">
                 SECTION_03 {"//"} TIMELINE
               </p>
               <h2 className="mt-1 font-serif text-3xl italic text-foreground">
@@ -218,93 +230,94 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <ol className="relative space-y-6 border-l border-border-subtle pl-6 sm:pl-8">
+            <ol className="relative space-y-8 border-l border-border-subtle pl-6 sm:pl-8">
               {milestones.map((milestone) => {
                 const isEducation = milestone.type === "Education";
                 return (
-                  <li key={milestone.id} className="relative">
+                  <li
+                    key={milestone.id}
+                    className="relative border-b border-border-subtle/70 pb-7 last:border-b-0"
+                  >
                     {/* Timeline Node */}
                     <span
                       aria-hidden="true"
-                      className={`absolute -left-[31px] top-1.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-background sm:-left-[39px] ${
+                      className={`absolute -left-[30px] top-1.5 flex h-3 w-3 items-center justify-center rounded-full border-2 border-background sm:-left-[38px] ${
                         isEducation ? "bg-accent-warm" : "bg-accent"
                       }`}
                     />
 
-                    <div className="border border-border-subtle bg-surface p-5 transition-colors hover:border-accent/60 sm:p-6">
-                      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-                        <span
-                          className={`border px-2.5 py-0.5 font-medium ${
-                            isEducation
-                              ? "border-accent-warm/40 bg-accent-warm/10 text-accent-warm"
-                              : "border-accent/40 bg-accent/10 text-accent"
-                          }`}
-                        >
-                          {milestone.type}
-                        </span>
-                        <span className="text-muted">{milestone.period}</span>
-                      </div>
-
-                      <h3 className="font-mono text-base font-semibold text-foreground sm:text-lg">
-                        {milestone.title}
-                      </h3>
-                      <p className="mb-3 font-mono text-xs text-muted">
-                        {milestone.organization}
-                        {milestone.location ? ` · ${milestone.location}` : ""}
-                      </p>
-
-                      <p className="mb-4 text-sm leading-relaxed text-foreground/90">
-                        {milestone.summary}
-                      </p>
-
-                      {milestone.highlights.length > 0 && (
-                        <ul className="mb-4 space-y-2 text-sm text-muted">
-                          {milestone.highlights.map((highlight) => (
-                            <li
-                              key={highlight}
-                              className="flex items-start gap-2.5"
-                            >
-                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                              <span>{highlight}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-
-                      {milestone.technologies &&
-                        milestone.technologies.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 pt-1">
-                            {milestone.technologies.map((tech) => (
-                              <span
-                                key={tech}
-                                className="border border-border-subtle bg-background px-2 py-0.5 font-mono text-[11px] text-muted"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        )}
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.16em]">
+                      <span
+                        className={
+                          isEducation ? "text-accent-warm" : "text-accent"
+                        }
+                      >
+                        ● {milestone.type.toUpperCase()}
+                      </span>
+                      <span className="text-muted">{milestone.period}</span>
                     </div>
+
+                    <h3 className="font-mono text-base font-semibold text-foreground sm:text-lg">
+                      {milestone.title}
+                    </h3>
+                    <p className="mb-3 font-mono text-xs text-muted">
+                      {milestone.organization}
+                      {milestone.location ? ` · ${milestone.location}` : ""}
+                    </p>
+
+                    <p className="mb-3 text-sm leading-relaxed text-foreground/90">
+                      {milestone.summary}
+                    </p>
+
+                    {milestone.highlights.length > 0 && (
+                      <ul className="mb-3 space-y-1.5 text-sm text-muted">
+                        {milestone.highlights.map((highlight) => (
+                          <li
+                            key={highlight}
+                            className="flex items-start gap-2.5"
+                          >
+                            <span className="font-mono text-xs text-accent">
+                              —
+                            </span>
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {milestone.technologies &&
+                      milestone.technologies.length > 0 && (
+                        <p className="pt-1 font-mono text-[11px] text-muted">
+                          {milestone.technologies.join(" · ")}
+                        </p>
+                      )}
                   </li>
                 );
               })}
             </ol>
           </section>
 
-          {/* Next Actions */}
-          <div className="flex flex-wrap items-center gap-3 border-t border-border-subtle pt-8">
+          {/* Editorial Next Actions */}
+          <div className="flex flex-wrap items-center gap-6 border-t border-border-subtle pt-8 font-mono text-xs tracking-[0.16em]">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 border border-accent bg-accent/15 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-accent transition-colors hover:bg-accent/25"
+              className="group relative pb-1 font-semibold text-accent transition-colors hover:text-foreground"
             >
-              Explore Project Archive
-              <ArrowRight className="h-4 w-4" />
+              <span>↗ EXPLORE PROJECT ARCHIVE</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-px bg-accent"
+              />
             </Link>
             <Link
               href="/skills"
-              className="inline-flex items-center gap-2 border border-border-subtle bg-surface px-5 py-2.5 font-mono text-xs font-medium tracking-wider text-foreground transition-colors hover:border-accent/60 hover:bg-elevated hover:text-accent"
+              className="group relative pb-1 text-foreground transition-colors hover:text-accent"
             >
-              Inspect Skills Matrix
+              <span>↗ INSPECT SKILLS MATRIX</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100"
+              />
             </Link>
           </div>
         </div>

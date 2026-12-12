@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, GitBranch, Plus } from "lucide-react";
+import { ExternalLink, GitBranch, Plus } from "lucide-react";
 import type { Project } from "@/data/projects";
 
 type ProjectSpineShelfProps = {
@@ -10,7 +10,6 @@ type ProjectSpineShelfProps = {
 };
 
 const SLOT_ID = "__new-module-slot__";
-
 const SPINE_TILTS = ["-rotate-2", "rotate-0", "rotate-2", "-rotate-1"] as const;
 
 export function ProjectSpineShelf({
@@ -36,18 +35,16 @@ export function ProjectSpineShelf({
   return (
     <section
       aria-label="Interactive project dossier spine shelf"
-      className="border border-border-subtle bg-surface p-5 sm:p-6"
+      className="border-y border-border-subtle py-7"
     >
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3 font-mono text-xs">
-        <span className="tracking-widest text-accent-warm">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.18em]">
+        <span className="text-accent-warm">
           DOSSIER_SHELF {"//"} SELECT_SPINE
         </span>
-        <span className="text-[11px] text-muted">
-          HOVER OR CLICK TO INSPECT
-        </span>
+        <span className="text-muted">HOVER OR CLICK TO INSPECT</span>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
         {/* Left: Typographic Book/Dossier Spines */}
         <div className="flex flex-col gap-2.5 md:flex-row md:items-end md:justify-start md:gap-3 lg:col-span-5">
           {orderedProjects.map((project, index) => {
@@ -66,7 +63,7 @@ export function ProjectSpineShelf({
                 className={`group flex items-center justify-between border px-4 py-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:h-72 md:w-20 md:flex-col md:px-2 md:py-4 ${
                   isActive
                     ? "border-accent bg-elevated text-accent md:-translate-y-2 md:rotate-0"
-                    : `border-border-subtle bg-background text-foreground hover:border-accent/60 hover:bg-elevated/70 md:hover:-translate-y-1.5 ${tiltClass}`
+                    : `border-border-subtle bg-surface text-foreground hover:border-accent/60 hover:bg-elevated/70 md:hover:-translate-y-1.5 ${tiltClass}`
                 }`}
               >
                 <span className="font-mono text-[10px] tracking-widest text-accent-warm">
@@ -78,7 +75,7 @@ export function ProjectSpineShelf({
                 </span>
 
                 <span
-                  className={`h-2 w-2 rounded-full ${
+                  className={`h-1.5 w-1.5 rounded-full ${
                     project.status === "Completed"
                       ? "bg-accent"
                       : "bg-accent-warm"
@@ -98,7 +95,7 @@ export function ProjectSpineShelf({
             className={`group flex items-center justify-between border border-dashed px-4 py-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:h-64 md:w-16 md:flex-col md:px-2 md:py-4 ${
               selectedSlug === SLOT_ID
                 ? "border-accent-warm bg-elevated text-accent-warm md:-translate-y-2"
-                : "border-border-subtle bg-background/70 text-muted hover:border-accent-warm/60 hover:text-foreground md:hover:-translate-y-1"
+                : "border-border-subtle bg-transparent text-muted hover:border-accent-warm/60 hover:text-foreground md:hover:-translate-y-1"
             }`}
           >
             <Plus className="h-3.5 w-3.5" />
@@ -109,30 +106,23 @@ export function ProjectSpineShelf({
           </button>
         </div>
 
-        {/* Right: Live Adjacent Dossier Preview Card */}
-        <div className="flex flex-col justify-between border border-border-subtle bg-background p-5 sm:p-6 lg:col-span-7">
+        {/* Right: Open Hairline Dossier Preview Plate */}
+        <div className="flex flex-col justify-between border-t border-border-subtle pt-5 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
           {selectedProject ? (
             <>
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-                  <span className="border border-border-subtle bg-surface px-2.5 py-0.5 text-muted">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.16em]">
+                  <span className="text-muted uppercase">
                     {selectedProject.category}
                   </span>
                   <span
-                    className={`inline-flex items-center gap-1.5 border px-2.5 py-0.5 font-medium ${
+                    className={
                       selectedProject.status === "Completed"
-                        ? "border-accent/40 bg-accent/10 text-accent"
-                        : "border-accent-warm/40 bg-accent-warm/10 text-accent-warm"
-                    }`}
+                        ? "text-accent"
+                        : "text-accent-warm"
+                    }
                   >
-                    <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        selectedProject.status === "Completed"
-                          ? "bg-accent"
-                          : "bg-accent-warm"
-                      }`}
-                    />
-                    {selectedProject.status}
+                    ● {selectedProject.status.toUpperCase()}
                   </span>
                 </div>
 
@@ -140,31 +130,26 @@ export function ProjectSpineShelf({
                   <h2 className="font-pixel text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                     {selectedProject.title}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
                     {selectedProject.problem ?? selectedProject.description}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5">
-                  {selectedProject.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="border border-border-subtle bg-surface px-2.5 py-0.5 font-mono text-[11px] text-foreground"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                <p className="font-mono text-xs leading-relaxed text-foreground/85">
+                  {selectedProject.technologies.join(" · ")}
+                </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
                 <Link
                   href={`/projects/${selectedProject.slug}`}
-                  className="inline-flex items-center gap-2 border border-accent bg-accent/15 px-4 py-2 font-mono text-xs font-semibold tracking-wider text-accent transition-colors hover:bg-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="group relative pb-0.5 font-mono text-xs font-semibold tracking-widest text-accent transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                  <span>[ OPEN CASE STUDY</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                  <span>]</span>
+                  <span>↗ OPEN CASE STUDY</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-px bg-accent"
+                  />
                 </Link>
 
                 {selectedProject.github && (
@@ -184,8 +169,8 @@ export function ProjectSpineShelf({
           ) : (
             <div className="flex h-full flex-col justify-between space-y-4">
               <div className="space-y-3">
-                <span className="inline-block border border-accent-warm/40 bg-accent-warm/10 px-2.5 py-0.5 font-mono text-[11px] text-accent-warm">
-                  RESERVE_SLOT // ACTIVE
+                <span className="font-mono text-[11px] tracking-widest text-accent-warm">
+                  ● RESERVE_SLOT {"//"} ACTIVE
                 </span>
                 <h2 className="font-pixel text-2xl font-bold tracking-tight text-foreground">
                   Next Engineering Module
