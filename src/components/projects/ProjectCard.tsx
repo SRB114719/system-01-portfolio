@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ExternalLink, GitBranch } from "lucide-react";
+import { ProjectSchematic } from "@/components/projects/ProjectSchematic";
 import type { Project } from "@/data/projects";
 
 type ProjectCardProps = {
@@ -7,29 +8,21 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const isCompleted = project.status === "Completed";
-
   return (
     <article className="group flex flex-col justify-between border-y border-border-subtle py-6 transition-colors hover:border-accent/60 hover:bg-surface/60 sm:px-3">
-      <div className="space-y-3.5">
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] tracking-[0.16em]">
-          <span className="text-muted uppercase">{project.category}</span>
-          <span className={isCompleted ? "text-accent" : "text-accent-warm"}>
-            ● {project.status.toUpperCase()}
-          </span>
-        </div>
+      <div>
+        <ProjectSchematic slug={project.slug} />
 
-        <div className="space-y-2">
-          <h2 className="font-mono text-lg font-semibold text-foreground transition-colors group-hover:text-accent">
-            {project.title}
-          </h2>
-          <p className="text-sm leading-relaxed text-muted">
-            {project.description}
-          </p>
-        </div>
+        <h2 className="font-mono text-lg font-semibold text-foreground transition-colors group-hover:text-accent">
+          {project.title}
+        </h2>
 
-        <p className="font-mono text-[11px] leading-relaxed text-muted">
-          {project.technologies.join(" · ")}
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          {project.tagline ?? project.description}
+        </p>
+
+        <p className="mt-4 font-mono text-[11px] text-muted">
+          {project.technologies.slice(0, 3).join(" · ")}
         </p>
       </div>
 
@@ -38,7 +31,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           href={`/projects/${project.slug}`}
           className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-accent transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          ↗ VIEW CASE STUDY
+          ↗ CASE STUDY
         </Link>
 
         {project.github && (

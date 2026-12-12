@@ -72,12 +72,6 @@ export function AsciiPortraitCard() {
           ┘
         </span>
 
-        {/* Borderless Top Metadata */}
-        <div className="mb-2.5 flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em] text-muted">
-          <span className="text-foreground">SUBJECT {"//"} SHRAU</span>
-          <span className="text-accent-warm">ASCII_LINE {"//"} 01</span>
-        </div>
-
         {/* Floating Portrait Canvas */}
         <div className="ascii-portrait-frame relative aspect-[2145/2760] w-full overflow-hidden">
           <Image
@@ -103,10 +97,9 @@ export function AsciiPortraitCard() {
           />
         </div>
 
-        {/* Borderless Bottom Telemetry */}
-        <figcaption className="mt-2.5 flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.18em] text-muted">
-          <span>2145×2760</span>
-          <span className="text-accent">● VERIFIED</span>
+        {/* Single Minimal Label */}
+        <figcaption className="mt-2 font-mono text-[10px] tracking-[0.22em] text-muted">
+          SHRAU {"//"} 01
         </figcaption>
       </motion.figure>
     </div>

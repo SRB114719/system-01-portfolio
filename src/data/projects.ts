@@ -9,6 +9,7 @@ export type Project = {
   slug: string;
   title: string;
   category: ProjectCategory;
+  tagline?: string;
   description: string;
   technologies: string[];
   status: ProjectStatus;
@@ -28,6 +29,7 @@ export const projects: Project[] = [
     slug: "quarantinecare-ops",
     title: "QuarantineCare Ops",
     category: "Other",
+    tagline: "Multi-role clinical triage workflow for Nurse, Doctor, and Admin teams.",
     description:
       "Role-based clinical triage and quarantine operations application supporting distinct Nurse, Doctor, and Admin workflows.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
@@ -57,6 +59,7 @@ export const projects: Project[] = [
     slug: "dzap-forensics",
     title: "DZap Forensics",
     category: "Other",
+    tagline: "Digital forensics recovery and NIST SP 800-88 media sanitization suite.",
     description:
       "Integrated digital forensics recovery and media sanitization platform aligned with NIST SP 800-88 guidance.",
     technologies: ["Python", "Digital Forensics", "NIST SP 800-88"],
@@ -85,6 +88,7 @@ export const projects: Project[] = [
     slug: "checkoutguard",
     title: "CheckoutGuard",
     category: "Quality Engineering",
+    tagline: "Automated checkout verification and release-readiness QA platform.",
     description:
       "E-commerce checkout and release-readiness verification platform combining typed backend APIs with automated Pytest and Playwright validation.",
     technologies: [
