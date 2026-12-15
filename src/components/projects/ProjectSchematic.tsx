@@ -1,21 +1,32 @@
 type ProjectSchematicProps = {
   slug: string;
+  activeStageIndex?: number;
+  compact?: boolean;
 };
 
-export function ProjectSchematic({ slug }: ProjectSchematicProps) {
+export function ProjectSchematic({
+  slug,
+  activeStageIndex,
+  compact = false,
+}: ProjectSchematicProps) {
+  const heightClass = compact ? "h-24" : "h-32 sm:h-40";
+
   if (slug === "checkoutguard") {
+    const nodes = [
+      { x: 18, label: "CART", idx: 0 },
+      { x: 102, label: "API", idx: 1 },
+      { x: 186, label: "E2E", idx: 2 },
+    ];
+    const gateActive = activeStageIndex === 3;
+
     return (
-      <div
-        aria-hidden="true"
-        className="mb-4 overflow-hidden border-b border-border-subtle/70 pb-3"
-      >
+      <div aria-hidden="true" className="overflow-hidden">
         <svg
           viewBox="0 0 320 96"
           fill="none"
-          className="h-24 w-full"
+          className={`${heightClass} w-full`}
           role="img"
         >
-          {/* Subtle architectural baseline */}
           <line
             x1="12"
             y1="48"
@@ -25,81 +36,96 @@ export function ProjectSchematic({ slug }: ProjectSchematicProps) {
             strokeWidth="1"
             strokeDasharray="3 3"
           />
-          {/* Pipeline links */}
-          <line
-            x1="64"
-            y1="48"
-            x2="112"
-            y2="48"
-            stroke="var(--accent-primary)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1="156"
-            y1="48"
-            x2="204"
-            y2="48"
-            stroke="var(--accent-primary)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1="248"
-            y1="48"
-            x2="278"
-            y2="48"
-            stroke="var(--accent-primary)"
-            strokeWidth="1.2"
-          />
 
-          {/* Nodes: CART -> API -> PYTEST -> GATE */}
+          {/* Highlighted pipeline links up to active stage */}
           {[
-            { x: 20, label: "CART" },
-            { x: 112, label: "API" },
-            { x: 204, label: "QA" },
-          ].map((node) => (
-            <g key={node.label}>
-              <rect
-                x={node.x}
-                y="32"
-                width="44"
-                height="32"
-                stroke="var(--border-subtle)"
-                fill="var(--bg-surface)"
-                strokeWidth="1"
+            { x1: 66, x2: 102, stage: 1 },
+            { x1: 150, x2: 186, stage: 2 },
+            { x1: 234, x2: 270, stage: 3 },
+          ].map((seg) => {
+            const lit =
+              activeStageIndex === undefined || activeStageIndex >= seg.stage;
+            return (
+              <line
+                key={seg.stage}
+                x1={seg.x1}
+                y1="48"
+                x2={seg.x2}
+                y2="48"
+                stroke={lit ? "var(--accent-primary)" : "var(--border-subtle)"}
+                strokeWidth={lit ? "1.4" : "1"}
               />
-              <circle
-                cx={node.x + 22}
-                cy="42"
-                r="2.5"
-                fill="var(--accent-primary)"
-              />
-              <text
-                x={node.x + 22}
-                y="57"
-                textAnchor="middle"
-                fill="var(--text-muted)"
-                fontSize="7"
-                fontFamily="monospace"
-                letterSpacing="1"
-              >
-                {node.label}
-              </text>
-            </g>
-          ))}
+            );
+          })}
+
+          {nodes.map((node) => {
+            const isSelected = activeStageIndex === node.idx;
+            return (
+              <g key={node.label}>
+                <rect
+                  x={node.x}
+                  y="30"
+                  width="48"
+                  height="36"
+                  stroke={
+                    isSelected
+                      ? "var(--accent-primary)"
+                      : "var(--border-subtle)"
+                  }
+                  fill={isSelected ? "var(--bg-elevated)" : "var(--bg-surface)"}
+                  strokeWidth={isSelected ? "1.6" : "1"}
+                />
+                <circle
+                  cx={node.x + 24}
+                  cy="41"
+                  r={isSelected ? "3.2" : "2.4"}
+                  fill={
+                    isSelected
+                      ? "var(--accent-primary)"
+                      : "var(--accent-secondary)"
+                  }
+                />
+                <text
+                  x={node.x + 24}
+                  y="58"
+                  textAnchor="middle"
+                  fill={
+                    isSelected ? "var(--accent-primary)" : "var(--text-muted)"
+                  }
+                  fontSize="7"
+                  fontFamily="monospace"
+                  letterSpacing="1"
+                >
+                  {node.label}
+                </text>
+              </g>
+            );
+          })}
 
           {/* Release Gate Diamond */}
           <polygon
-            points="292,34 306,48 292,62 278,48"
-            stroke="var(--accent-primary)"
-            fill="var(--bg-surface)"
-            strokeWidth="1.2"
+            points="286,32 302,48 286,64 270,48"
+            stroke={
+              gateActive || activeStageIndex === undefined
+                ? "var(--accent-primary)"
+                : "var(--border-subtle)"
+            }
+            fill={gateActive ? "var(--bg-elevated)" : "var(--bg-surface)"}
+            strokeWidth={gateActive ? "1.6" : "1.1"}
           />
-          <circle cx="292" cy="48" r="2.5" fill="var(--accent-primary)" />
+          <circle
+            cx="286"
+            cy="48"
+            r={gateActive ? "3.2" : "2.4"}
+            fill="var(--accent-primary)"
+          />
           <text
-            x="292"
-            y="80"
+            x="286"
+            y="82"
             textAnchor="middle"
-            fill="var(--accent-secondary)"
+            fill={
+              gateActive ? "var(--accent-primary)" : "var(--accent-secondary)"
+            }
             fontSize="7"
             fontFamily="monospace"
             letterSpacing="1"
@@ -113,21 +139,26 @@ export function ProjectSchematic({ slug }: ProjectSchematicProps) {
 
   if (slug === "dzap-forensics") {
     return (
-      <div
-        aria-hidden="true"
-        className="mb-4 overflow-hidden border-b border-border-subtle/70 pb-3"
-      >
+      <div aria-hidden="true" className="overflow-hidden">
         <svg
           viewBox="0 0 320 96"
           fill="none"
-          className="h-24 w-full"
+          className={`${heightClass} w-full`}
           role="img"
         >
-          {/* Sector Recovery & NIST Wipe Grid */}
           {[0, 1, 2, 3, 4, 5].map((col) =>
             [0, 1, 2].map((row) => {
-              const active = (col + row) % 3 === 0;
+              const isScanHighlight = activeStageIndex === 0 && col < 2;
+              const isRecoverHighlight =
+                activeStageIndex === 1 && col >= 2 && col < 4;
+              const isWipeHighlight = activeStageIndex === 2 && col >= 4;
+              const active =
+                isScanHighlight ||
+                isRecoverHighlight ||
+                isWipeHighlight ||
+                (activeStageIndex === undefined && (col + row) % 3 === 0);
               const purged = col >= 4;
+
               return (
                 <rect
                   key={`${col}-${row}`}
@@ -136,37 +167,42 @@ export function ProjectSchematic({ slug }: ProjectSchematicProps) {
                   width="20"
                   height="14"
                   stroke={
-                    purged
+                    active
                       ? "var(--accent-primary)"
-                      : active
+                      : purged
                         ? "var(--accent-secondary)"
                         : "var(--border-subtle)"
                   }
                   strokeDasharray={purged ? "2 2" : undefined}
                   fill={active ? "var(--bg-elevated)" : "transparent"}
-                  strokeWidth="1"
+                  strokeWidth={active ? "1.4" : "1"}
                 />
               );
             })
           )}
 
-          {/* Wipe Pass Indicator */}
           <line
             x1="204"
             y1="48"
             x2="236"
             y2="48"
             stroke="var(--accent-primary)"
-            strokeWidth="1.2"
+            strokeWidth={activeStageIndex === 2 ? "1.6" : "1.1"}
           />
           <rect
             x="238"
-            y="26"
+            y="24"
             width="62"
-            height="44"
-            stroke="var(--accent-primary)"
-            fill="var(--bg-surface)"
-            strokeWidth="1"
+            height="48"
+            stroke={
+              activeStageIndex === 2 || activeStageIndex === undefined
+                ? "var(--accent-primary)"
+                : "var(--border-subtle)"
+            }
+            fill={
+              activeStageIndex === 2 ? "var(--bg-elevated)" : "var(--bg-surface)"
+            }
+            strokeWidth={activeStageIndex === 2 ? "1.6" : "1"}
           />
           <text
             x="269"
@@ -181,7 +217,7 @@ export function ProjectSchematic({ slug }: ProjectSchematicProps) {
           </text>
           <text
             x="269"
-            y="58"
+            y="59"
             textAnchor="middle"
             fill="var(--text-muted)"
             fontSize="7"
@@ -196,18 +232,18 @@ export function ProjectSchematic({ slug }: ProjectSchematicProps) {
   }
 
   if (slug === "quarantinecare-ops") {
+    const nurseActive = activeStageIndex === 0;
+    const doctorActive = activeStageIndex === 1;
+    const adminActive = activeStageIndex === 2;
+
     return (
-      <div
-        aria-hidden="true"
-        className="mb-4 overflow-hidden border-b border-border-subtle/70 pb-3"
-      >
+      <div aria-hidden="true" className="overflow-hidden">
         <svg
           viewBox="0 0 320 96"
           fill="none"
-          className="h-24 w-full"
+          className={`${heightClass} w-full`}
           role="img"
         >
-          {/* Role-Based Triage Flow */}
           <path
             d="M 88 48 L 132 26 M 88 48 L 132 70 M 196 26 L 236 48 M 196 70 L 236 48"
             stroke="var(--border-subtle)"
@@ -219,7 +255,7 @@ export function ProjectSchematic({ slug }: ProjectSchematicProps) {
             x2="236"
             y2="48"
             stroke="var(--accent-primary)"
-            strokeWidth="1"
+            strokeWidth="1.2"
             strokeDasharray="3 3"
           />
 
@@ -229,15 +265,19 @@ export function ProjectSchematic({ slug }: ProjectSchematicProps) {
             y="34"
             width="68"
             height="28"
-            stroke="var(--accent-primary)"
-            fill="var(--bg-surface)"
-            strokeWidth="1"
+            stroke={
+              nurseActive || activeStageIndex === undefined
+                ? "var(--accent-primary)"
+                : "var(--border-subtle)"
+            }
+            fill={nurseActive ? "var(--bg-elevated)" : "var(--bg-surface)"}
+            strokeWidth={nurseActive ? "1.6" : "1"}
           />
           <text
             x="54"
             y="51"
             textAnchor="middle"
-            fill="var(--accent-primary)"
+            fill={nurseActive ? "var(--accent-primary)" : "var(--text-primary)"}
             fontSize="7.5"
             fontFamily="monospace"
             letterSpacing="1"
@@ -245,21 +285,25 @@ export function ProjectSchematic({ slug }: ProjectSchematicProps) {
             NURSE
           </text>
 
-          {/* DOCTOR + VITALS */}
+          {/* DOCTOR */}
           <rect
             x="132"
             y="14"
             width="64"
             height="24"
-            stroke="var(--border-subtle)"
-            fill="var(--bg-surface)"
-            strokeWidth="1"
+            stroke={
+              doctorActive ? "var(--accent-primary)" : "var(--border-subtle)"
+            }
+            fill={doctorActive ? "var(--bg-elevated)" : "var(--bg-surface)"}
+            strokeWidth={doctorActive ? "1.6" : "1"}
           />
           <text
             x="164"
             y="29"
             textAnchor="middle"
-            fill="var(--text-primary)"
+            fill={
+              doctorActive ? "var(--accent-primary)" : "var(--text-primary)"
+            }
             fontSize="7"
             fontFamily="monospace"
             letterSpacing="1"
@@ -267,12 +311,15 @@ export function ProjectSchematic({ slug }: ProjectSchematicProps) {
             DOCTOR
           </text>
 
+          {/* TRIAGE */}
           <rect
             x="132"
             y="58"
             width="64"
             height="24"
-            stroke="var(--border-subtle)"
+            stroke={
+              doctorActive ? "var(--accent-secondary)" : "var(--border-subtle)"
+            }
             fill="var(--bg-surface)"
             strokeWidth="1"
           />
@@ -294,15 +341,21 @@ export function ProjectSchematic({ slug }: ProjectSchematicProps) {
             y="34"
             width="64"
             height="28"
-            stroke="var(--accent-secondary)"
-            fill="var(--bg-surface)"
-            strokeWidth="1"
+            stroke={
+              adminActive
+                ? "var(--accent-primary)"
+                : "var(--accent-secondary)"
+            }
+            fill={adminActive ? "var(--bg-elevated)" : "var(--bg-surface)"}
+            strokeWidth={adminActive ? "1.6" : "1"}
           />
           <text
             x="268"
             y="51"
             textAnchor="middle"
-            fill="var(--accent-secondary)"
+            fill={
+              adminActive ? "var(--accent-primary)" : "var(--accent-secondary)"
+            }
             fontSize="7.5"
             fontFamily="monospace"
             letterSpacing="1"
@@ -315,11 +368,13 @@ export function ProjectSchematic({ slug }: ProjectSchematicProps) {
   }
 
   return (
-    <div
-      aria-hidden="true"
-      className="mb-4 overflow-hidden border-b border-border-subtle/70 pb-3"
-    >
-      <svg viewBox="0 0 320 96" fill="none" className="h-24 w-full" role="img">
+    <div aria-hidden="true" className="overflow-hidden">
+      <svg
+        viewBox="0 0 320 96"
+        fill="none"
+        className={`${heightClass} w-full`}
+        role="img"
+      >
         <rect
           x="120"
           y="24"
